@@ -4,67 +4,67 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    public static PlayerController instance; // Create a singleton instance of the PlayerController. GK
+    public static PlayerController instance; //创建 PlayerController 的单例实例。
     public void Awake()
     {
-        instance = this; // Set the instance to this object. GK
+        instance = this; //将实例设置为当前对象。
     }
-    public float moveSpeed; // The speed at which the player moves. AK
+    public float moveSpeed; //The 速度 at which the 玩家 moves。
 
-    public Animator anim; // The animator component. AK
-    public float pickupRange = 1.5f; // The range of the attack. AK
-    //public Weapon activeWeapon; // The active weapon. GK
-    public List<Weapon> unassignedWeapons, assignedWeapons; // The list of unassigned and assigned weapons. GK
-    public int maxWeapons = 3; // The maximum number of weapons. GK
+    public Animator anim; //The animator component。
+    public float pickupRange = 1.5f; //The 范围 of the attack。
+    //public 武器 activeWeapon; // The 当前武器。
+    public List<Weapon> unassignedWeapons, assignedWeapons; //未分配 and 已分配武器。
+    public int maxWeapons = 3; //The 最大 number of weapons。
     [HideInInspector]
-    public List<Weapon> fullyLevelledWeapons = new List<Weapon>(); // The list of fully levelled weapons. GK
+    public List<Weapon> fullyLevelledWeapons = new List<Weapon>(); //完全升级武器。
 
     void Start()
     {
-        if(assignedWeapons.Count == 0) // If the assigned weapons count is 0. GK
+        if(assignedWeapons.Count == 0) //如果已分配武器 数量 is 0。
         {        
-            AddWeapon(Random.Range(0, unassignedWeapons.Count)); // Add a random weapon. GK
+            AddWeapon(Random.Range(0, unassignedWeapons.Count)); //Add a 随机 武器。
 
         }
-        moveSpeed = PlayerStatController.instance.moveSpeed[0].value; // Set the move speed to the player stat controller move speed. GK
-        pickupRange = PlayerStatController.instance.pickupRange[0].value; // Set the pickup range to the player stat controller pickup range. GK
-        maxWeapons = Mathf.RoundToInt(PlayerStatController.instance.maxWeapons[0].value); // Set the max weapons to the player stat controller max weapons. GK
+        moveSpeed = PlayerStatController.instance.moveSpeed[0].value; //设置移动速度 to the 玩家 stat controller 移动速度。
+        pickupRange = PlayerStatController.instance.pickupRange[0].value; //设置拾取范围 to the 玩家 stat controller 拾取范围。
+        maxWeapons = Mathf.RoundToInt(PlayerStatController.instance.maxWeapons[0].value); //设置最大武器数 to the 玩家 stat controller 最大武器数。
     }
 
     void Update()
     {
-        Vector3 moveInput = new Vector3(0f, 0f, 0f); // Create a new vector to store the input. AK
-        moveInput.x = Input.GetAxisRaw("Horizontal"); // Get the horizontal input. AK
-        moveInput.y = Input.GetAxisRaw("Vertical"); // Get the vertical input. AK
+        Vector3 moveInput = new Vector3(0f, 0f, 0f); //Create a new vector to store the input。
+        moveInput.x = Input.GetAxisRaw("Horizontal"); //Get the horizontal input。
+        moveInput.y = Input.GetAxisRaw("Vertical"); //Get the vertical input。
 
-        //Debug.Log(moveInput); AK
+        //Debug.Log(moveInput);。
 
-        moveInput.Normalize(); // Normalize the vector so that the player moves at the same speed in all directions. AK
+        moveInput.Normalize(); //Normalize the vector so that the 玩家 moves at the same 速度 in all directions。
 
-        transform.position += moveInput * moveSpeed * Time.deltaTime; // Move the player in the direction of the input. AK
+        transform.position += moveInput * moveSpeed * Time.deltaTime; //Move the 玩家 in the direction of the input。
 
-        if(moveInput != Vector3.zero) // If the player is moving AK
+        if(moveInput != Vector3.zero) //如果玩家 is moving。
         {
-            anim.SetBool("isMoving", true); // Set the isMoving parameter in the animator to true. AK
+            anim.SetBool("isMoving", true); //设置isMoving parameter in the animator to true。
         }
-        else // If the player is not moving AK
+        else //如果玩家 is not moving。
         {
-            anim.SetBool("isMoving", false); // Set the isMoving parameter in the animator to false. AK
-        }
-    }
-    public void AddWeapon(int weaponNumber) // Function to add a weapon. GK
-    {
-        if (weaponNumber < unassignedWeapons.Count) // If the weapon number is less than the unassigned weapons count. GK  
-        {
-            assignedWeapons.Add(unassignedWeapons[weaponNumber]); // Add the weapon to the assigned weapons. GK
-            unassignedWeapons[weaponNumber].gameObject.SetActive(true); // Set the weapon to active. GK
-            unassignedWeapons.RemoveAt(weaponNumber); // Remove the weapon from the unassigned weapons. GK
+            anim.SetBool("isMoving", false); //设置isMoving parameter in the animator to false。
         }
     }
-    public void AddWeapon(Weapon weaponToAdd) // Function to add the weapon. GK
+    public void AddWeapon(int weaponNumber) //Add a 武器。
     {
-        weaponToAdd.gameObject.SetActive(true); // Set the weapon to active. GK
-        assignedWeapons.Add(weaponToAdd); // Add the weapon to the assigned weapons. GK
-        unassignedWeapons.Remove(weaponToAdd); // Remove the weapon from the unassigned weapons. GK
+        if (weaponNumber < unassignedWeapons.Count) //如果武器 number is less than the 未分配武器 数量。
+        {
+            assignedWeapons.Add(unassignedWeapons[weaponNumber]); //将武器 to the 已分配武器。
+            unassignedWeapons[weaponNumber].gameObject.SetActive(true); //设置武器 to 激活。
+            unassignedWeapons.RemoveAt(weaponNumber); //Remove the 武器 from the 未分配武器。
+        }
+    }
+    public void AddWeapon(Weapon weaponToAdd) //Add the 武器。
+    {
+        weaponToAdd.gameObject.SetActive(true); //设置武器 to 激活。
+        assignedWeapons.Add(weaponToAdd); //将武器 to the 已分配武器。
+        unassignedWeapons.Remove(weaponToAdd); //Remove the 武器 from the 未分配武器。
     }
 }

@@ -5,48 +5,48 @@ using UnityEngine.UI;
 
 public class PlayerHealthController : MonoBehaviour
 {
-    public static PlayerHealthController instance; // Create a singleton of the PlayerHealthController. AK
+    public static PlayerHealthController instance; //创建 PlayerHealthController 的单例。
 
     private void Awake()
     {
-        instance = this; // Set the instance to this script. AK
+        instance = this; //设置instance to this script。
     }
 
-    public float currentHealth, maxHealth; // Current and max health of the player. AK
+    public float currentHealth, maxHealth; //当前 and 最大 生命值 of the 玩家。
 
-    public Slider healthSlider; // The health slider. AK
-    public GameObject deathEffect; // The death effect. GK
+    public Slider healthSlider; //The 生命值滑动条。
+    public GameObject deathEffect; //The death 效果。
 
     void Start()
     {
-        maxHealth = PlayerStatController.instance.health[0].value; // Set the max health to the health value. GK
-        currentHealth = maxHealth; // Set the current health to the max health at the start of the game. AK
+        maxHealth = PlayerStatController.instance.health[0].value; //设置最大 生命值 to the 生命值 value。
+        currentHealth = maxHealth; //设置当前 生命值 to the 最大 生命值 at the 开始 of the 游戏。
 
-        healthSlider.maxValue = maxHealth; // Set the max value of the health slider to the max health. AK
-        healthSlider.value = currentHealth; // Set the value of the health slider to the current health.AK
+        healthSlider.maxValue = maxHealth; //设置最大 value of the 生命值滑动条 to the 最大 生命值。
+        healthSlider.value = currentHealth; //设置value of the 生命值滑动条 to the 当前 生命值。
     }
 
     void Update()
     {
-        // if(Input.GetKeyDown(KeyCode.Space)) // If the space key is pressed. AK
-        // {
-        //     TakeDamage(10f); // Take 10 damage. AK
-        // }
+        //if(Input.GetKeyDown(KeyCode.Space)) // If the space key is pressed。
+        //{。
+        //TakeDamage(10f); // Take 10 伤害。
+        //}。
     }
 
-    public void TakeDamage(float damageToTake) // Function to take damage. AK
+    public void TakeDamage(float damageToTake) //Take 伤害。
     {
-        currentHealth -= damageToTake; // Decrease the current health by the damage. AK
+        currentHealth -= damageToTake; //减少当前 生命值 by the 伤害。
 
-        if(currentHealth <= 0) // If the current health is less than or equal to 0. AK
+        if(currentHealth <= 0) //如果当前 生命值 is less than or equal to 0。
         {
-            gameObject.SetActive(false); // Deactivate the player. AK
-            LevelManager.instance.EndLevel(); // End the level. GK
-            Instantiate(deathEffect, transform.position, transform.rotation); // Instantiate the death effect. GK
+            gameObject.SetActive(false); //Deactivate the 玩家。
+            LevelManager.instance.EndLevel(); //End the 等级。
+            Instantiate(deathEffect, transform.position, transform.rotation); //Instantiate the death 效果。
             
-            SFXManager.instance.PlaySFX(3); // Play the sound effect. GK
+            SFXManager.instance.PlaySFX(3); //播放音效。
         }
 
-        healthSlider.value = currentHealth; // Set the value of the health slider to the current health. AK
+        healthSlider.value = currentHealth; //设置value of the 生命值滑动条 to the 当前 生命值。
     }
 }

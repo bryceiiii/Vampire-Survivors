@@ -7,127 +7,127 @@ using UnityEngine.SceneManagement;
 
 public class UIController : MonoBehaviour
 {
-    public static UIController instance; // Create a singleton instance of the UIController. GK
+    public static UIController instance; //创建 UIController 的单例实例。
 
     public void Awake()
     {
-        instance = this; // Set the instance to this object. GK
+        instance = this; //将实例设置为当前对象。
     }
 
-    public Slider explvlSlider; // The experience level slider. GK
-    public TMP_Text explvlText; // The experience level text. GK
+    public Slider explvlSlider; //The 经验等级滑动条。
+    public TMP_Text explvlText; //The 经验等级文本。
 
-    public LevelUpSellectionButton[] levelUpButtons; // The level up buttons. GK
+    public LevelUpSellectionButton[] levelUpButtons; //The 升级按钮。
 
-    public GameObject levelUpPanel; // The level up panel. GK
-    public TMP_Text coinText; // The coin text. D
-    public GameObject levelEndScreen; // The level end script. GK
-    public TMP_Text endTimeText; // The end time text. GK
+    public GameObject levelUpPanel; //The 升级面板。
+    public TMP_Text coinText; //The 金币文本。
+    public GameObject levelEndScreen; //The 关卡结束面板。
+    public TMP_Text endTimeText; //The 结束时间文本。
 
     public PlayerStatUpgradeDisplay moveSpeedUpgradeDisplay,
         healthUpgradeDisplay,
         pickupRangeUpgradeDisplay,
-        maxWeaponsUpgradeDisplay; // The player stat upgrade display. GK
+        maxWeaponsUpgradeDisplay; //The 玩家属性升级显示。
 
-    public TMP_Text timeText; // The time text. GK
-    public string mainMenuName; // The main menu scene. GK
+    public TMP_Text timeText; //The 时间文本。
+    public string mainMenuName; //The 主菜单场景。
 
-    public GameObject pauseScreen; // The pause screen. GK
+    public GameObject pauseScreen; //The 暂停界面。
 
-    // Start is called before the first frame update
+    //Start 在第一帧更新前调用。
     void Start()
     {
     }
 
-    // Update is called once per frame
+    //Update 每帧调用一次。
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape)) // If the escape key is pressed. GK
+        if (Input.GetKeyDown(KeyCode.Escape)) //如果escape key is pressed。
         {
-            PauseUnpause(); // Pause and unpause the game. GK
+            PauseUnpause(); //暂停 and unpause the 游戏。
         }
     }
 
-    public void UpdateExperience(int currentExp, int levelExp, int currentLvl) // Function to update the experience. GK
+    public void UpdateExperience(int currentExp, int levelExp, int currentLvl) //更新 the 经验。
     {
-        explvlSlider.maxValue = levelExp; // Set the max value of the slider to the level experience. GK
-        explvlSlider.value = currentExp; // Set the value of the slider to the current experience. GK
-        explvlText.text = "Level: " + currentLvl; // Set the text to the current level and experience. GK
+        explvlSlider.maxValue = levelExp; //设置最大 value of the 滑动条 to the 升级经验。
+        explvlSlider.value = currentExp; //设置value of the 滑动条 to the 当前经验。
+        explvlText.text = "等级：" + currentLvl; //设置文本 to the 当前等级 and 经验。
     }
 
-    public void SkipLevelUp() // Function to skip the level. GK
+    public void SkipLevelUp() //Skip the 等级。
     {
-        levelUpPanel.SetActive(false); // Set the level up panel to false. GK
-        Time.timeScale = 1f; // Set the timescale to 1. GK
+        levelUpPanel.SetActive(false); //设置升级面板 to false。
+        Time.timeScale = 1f; //设置timescale to 1。
     }
 
-    public void UpdateCoins() // Function to update the coins. D
+    public void UpdateCoins() //更新 the 金币。
     {
-        coinText.text = "Coins: " + CoinController.instance.currentCoins; // Set the coin text to the current coins. D
+        coinText.text = "金币：" + CoinController.instance.currentCoins; //设置金币文本 to the 当前 金币。
     }
 
-    public void PurchaseMoveSpeed() // Function to purchase the move speed. GK
+    public void PurchaseMoveSpeed() //购买the 移动速度。
     {
         PlayerStatController.instance.PurchaseMoveSpeed();
         SkipLevelUp();
     }
 
-    public void PurchaseHealth() // Function to purchase the health. GK
+    public void PurchaseHealth() //购买the 生命值。
     {
         PlayerStatController.instance.PurchaseHealth();
         SkipLevelUp();
     }
 
-    public void PurchasePickupRange() // Function to purchase the pickup range. GK
+    public void PurchasePickupRange() //购买the 拾取范围。
     {
         PlayerStatController.instance.PurchasePickupRange();
         SkipLevelUp();
     }
 
-    public void PurchaseMaxWeapons() // Function to purchase the max weapons. GK
+    public void PurchaseMaxWeapons() //购买the 最大武器数。
     {
         PlayerStatController.instance.PurchaseMaxWeapons();
         SkipLevelUp();
     }
 
-    public void UpdateTimer(float time) // Function to update the timer. GK
+    public void UpdateTimer(float time) //更新 the timer。
     {
-        float minutes = Mathf.FloorToInt(time / 60); // Set the minutes to the time divided by 60. GK
-        float seconds = Mathf.FloorToInt(time % 60); // Set the seconds to the time modulo 60. GK
+        float minutes = Mathf.FloorToInt(time / 60); //设置minutes to the 时间 divided by 60。
+        float seconds = Mathf.FloorToInt(time % 60); //设置seconds to the 时间 modulo 60。
         timeText.text =
-            "Time: " + minutes + ":" + seconds.ToString("00"); // Set the time text to the minutes and seconds. GK
+            "时间：" + minutes + ":" + seconds.ToString("00"); //设置时间文本 to the minutes and seconds。
     }
 
-    public void GoToMainMenu() // Function to go to the main menu. GK
+    public void GoToMainMenu() //Go to the 主菜单。
     {
-        SceneManager.LoadScene(mainMenuName); // Load the main menu. GK
-        Time.timeScale = 1f; // Set the time scale to 1. GK 
+        SceneManager.LoadScene(mainMenuName); //Load the 主菜单。
+        Time.timeScale = 1f; //设置时间缩放 to 1。
     }
 
     public void Restart()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        Time.timeScale = 1f; // Set the time scale to 1. GK 
+        Time.timeScale = 1f; //设置时间缩放 to 1。
     }
 
-    public void QuitGame() // Function to quit the game. GK
+    public void QuitGame() //退出 the 游戏。
     {
-        Application.Quit(); // Quit the application. GK
+        Application.Quit(); //退出 the 应用程序。
     }
 
-    public void PauseUnpause() // Function to pause and unpause the game. GK
+    public void PauseUnpause() //暂停 and unpause the 游戏。
     {
-        if (pauseScreen.activeSelf == false) // If the pause screen is active. GK
+        if (pauseScreen.activeSelf == false) //如果暂停界面 is 激活。
         {
-            pauseScreen.SetActive(true); // Set the pause screen to the opposite of itself. GK
-            Time.timeScale = 0f; // Set the time scale to 0. GK
+            pauseScreen.SetActive(true); //设置暂停界面 to the opposite of itself。
+            Time.timeScale = 0f; //设置时间缩放 to 0。
         }
         else
         {
-            pauseScreen.SetActive(false); // Set the pause screen to the opposite of itself. GK
-            if (levelUpPanel.activeSelf == false) // If the level up panel is not active. GK
+            pauseScreen.SetActive(false); //设置暂停界面 to the opposite of itself。
+            if (levelUpPanel.activeSelf == false) //如果升级面板 is not 激活。
             {
-                Time.timeScale = 1f; // Set the time scale to 1. GK 
+                Time.timeScale = 1f; //设置时间缩放 to 1。
 
             }
         }

@@ -151,14 +151,14 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 1
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1550656999}
   m_Father: {fileID: 2120038005}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -174, y: -233}
+  m_AnchoredPosition: {x: -228, y: -233}
   m_SizeDelta: {x: 292.0557, y: 81.8193}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2297517
@@ -283,8 +283,8 @@ RectTransform:
   m_GameObject: {fileID: 2978847}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2605207, y: 1.2605207, z: 1.2605207}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 294544954}
   - {fileID: 1243188038}
@@ -294,7 +294,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 232, y: 277}
+  m_AnchoredPosition: {x: 569, y: 115}
   m_SizeDelta: {x: 300, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2978849
@@ -724,8 +724,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Upgrade Descritption
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -749,7 +749,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 32.7
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -991,8 +991,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ' Name - Level'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5955,7 +5955,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 0}
   m_Type: 0
-  m_PreserveAspect: 1
+  m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -6381,8 +6381,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Purchase Upgrade
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6406,7 +6406,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 33.1
+  m_fontSize: 34.8
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -6720,8 +6720,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Upgrade Weapon Limit
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6745,7 +6745,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 23.75
+  m_fontSize: 24.75
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -7420,15 +7420,15 @@ RectTransform:
   m_GameObject: {fileID: 354361388}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.6962021, y: 0.6962021, z: 0.6962021}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1357689793}
   m_Father: {fileID: 590149717}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 255, y: 414}
+  m_AnchoredPosition: {x: 610, y: 309.09}
   m_SizeDelta: {x: 292.0557, y: 81.8193}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &354361390
@@ -12579,15 +12579,15 @@ RectTransform:
   m_GameObject: {fileID: 383626851}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.09, y: 1.09, z: 1.09}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1233502207}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -234, y: -114}
-  m_SizeDelta: {x: 131.665, y: 131.665}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 875, y: 374.67}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &383626853
 MonoBehaviour:
@@ -12875,7 +12875,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 0}
   m_Type: 0
-  m_PreserveAspect: 1
+  m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -13030,10 +13030,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Try Again
+  m_text: "\u518D\u8BD5\u4E00\u6B21\n"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -13096,7 +13096,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &521520361
@@ -13166,8 +13166,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Cost: 25'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -13300,8 +13300,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Cost: 25'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -18232,8 +18232,8 @@ RectTransform:
   m_GameObject: {fileID: 571026815}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.60395, y: 0.60395, z: 0.60395}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 590850032}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -18262,10 +18262,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: PAUSED!
+  m_text: "\u6682\u505C!"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -18289,7 +18289,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 300
+  m_fontSize: 189.95
   m_fontSizeBase: 72
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -18457,8 +18457,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 26.916992}
-  m_SizeDelta: {x: 0, y: -484.497}
+  m_AnchoredPosition: {x: 0.0007324219, y: -48.191162}
+  m_SizeDelta: {x: -362.85, y: -334.28}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &590149718
 MonoBehaviour:
@@ -18612,7 +18612,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 63, y: 485}
+  m_AnchoredPosition: {x: 63, y: 325}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &620572916
@@ -18635,10 +18635,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Select An Upgrade
+  m_text: "\u9009\u62E9\u4E00\u4E2A\u5347\u7EA7"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -18662,7 +18662,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 66.65
+  m_fontSize: 41.2
   m_fontSizeBase: 72
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -18855,8 +18855,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Cost: 25'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -19451,8 +19451,8 @@ RectTransform:
   m_GameObject: {fileID: 694710375}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2605207, y: 1.2605207, z: 1.2605207}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 799393257}
   - {fileID: 2000334173}
@@ -19462,7 +19462,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -219, y: 277}
+  m_AnchoredPosition: {x: -187, y: 115}
   m_SizeDelta: {x: 300, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &694710377
@@ -24572,8 +24572,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Cost: 25'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -25003,8 +25003,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Upgrade Health
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -25028,7 +25028,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34.85
+  m_fontSize: 36
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -25137,7 +25137,7 @@ RectTransform:
   m_GameObject: {fileID: 832624829}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.60395, y: 0.60395, z: 0.60395}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2120038005}
@@ -25167,10 +25167,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: YOU DIED
+  m_text: "\u4F60\u6B7B\u4E86"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -25194,7 +25194,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 300
+  m_fontSize: 189.95
   m_fontSizeBase: 72
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -25431,8 +25431,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Upgrade Pickup Rnage
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -25456,7 +25456,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 23.65
+  m_fontSize: 24.85
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -25676,8 +25676,8 @@ RectTransform:
   m_GameObject: {fileID: 959783231}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.030869, y: 1.030869, z: 1.030869}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 68884159}
   - {fileID: 1387801451}
@@ -25686,7 +25686,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 351, y: 187}
+  m_AnchoredPosition: {x: 400, y: 0}
   m_SizeDelta: {x: 300, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &959783233
@@ -25857,8 +25857,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Purchase Upgrade
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -25882,7 +25882,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 33.1
+  m_fontSize: 34.8
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -25991,8 +25991,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Main Menu
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -26239,8 +26239,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Time: 0.00'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 34c5a0a2f29b1a541a882543896ef7ce, type: 2}
-  m_sharedMaterial: {fileID: -5216796118450996084, guid: 34c5a0a2f29b1a541a882543896ef7ce, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -26264,7 +26264,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 29.6
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -26300,7 +26300,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -44.68123, w: -23.210337}
+  m_margin: {x: 0, y: 0, z: -44.68123, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -26323,14 +26323,14 @@ RectTransform:
   m_GameObject: {fileID: 972393246}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.19, y: 1.19, z: 1.19}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1233502207}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 136, y: -94}
+  m_AnchoredPosition: {x: 156, y: -133.29}
   m_SizeDelta: {x: 200, y: 35.922607}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &972825310
@@ -26514,8 +26514,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Restart
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1189032,8 +1189032,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Upgrade Descritption
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1189057,7 +1189057,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 32.7
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1189294,8 +1189294,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Purchase Upgrade
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1189319,7 +1189319,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 33.1
+  m_fontSize: 34.8
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1189428,8 +1189428,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ' Name - Level'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1189536,10 +1189536,10 @@ RectTransform:
   - {fileID: 770233541}
   m_Father: {fileID: 1233502207}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.033370372, y: 0.96883345}
-  m_AnchorMax: {x: 0.95900005, y: 1}
-  m_AnchoredPosition: {x: -1.3848877, y: -15}
-  m_SizeDelta: {x: -2.7700195, y: -24.0527}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0.000015736, y: 471}
+  m_SizeDelta: {x: 1868.452, y: 38.011}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1093384120
 MonoBehaviour:
@@ -1189682,8 +1189682,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Resume
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1190091,8 +1190091,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Purchase Upgrade
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1190116,7 +1190116,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 33.1
+  m_fontSize: 34.8
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1190195,8 +1190195,8 @@ RectTransform:
   m_GameObject: {fileID: 1153524717}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.030869, y: 1.030869, z: 1.030869}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1424858263}
   - {fileID: 144692702}
@@ -1190205,7 +1190205,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 4, y: 187}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 300, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1153524719
@@ -1190376,8 +1190376,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Value: 25 -> 30'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1190910,11 +1190910,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_UiScaleMode: 1
-  m_ReferencePixelsPerUnit: 32
+  m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 1080, y: 1920}
-  m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 1
+  m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -1190932,7 +1190932,7 @@ Canvas:
   m_RenderMode: 0
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
-  m_PixelPerfect: 1
+  m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
@@ -1191058,8 +1191058,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Value: 25 -> 30'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1191320,8 +1191320,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Value: 25 -> 30'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1191670,10 +1191670,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Skip Level Up>>
+  m_text: "\u8DF3\u8FC7>>"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1191697,7 +1191697,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 39.7
+  m_fontSize: 48
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1191908,8 +1191908,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ' Name - Level'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1192042,8 +1192042,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Upgrade Descritption
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1192067,7 +1192067,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 32.7
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1192144,8 +1192144,8 @@ RectTransform:
   m_GameObject: {fileID: 1434526322}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.60395, y: 0.60395, z: 0.60395}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2120038005}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1192176,8 +1192176,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: YOU DIED
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1192201,7 +1192201,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 120
+  m_fontSize: 77.7
   m_fontSizeBase: 72
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1192294,7 +1192294,6 @@ GameObject:
   - component: {fileID: 1459405032}
   - component: {fileID: 1459405031}
   - component: {fileID: 1459405034}
-  - component: {fileID: 1459405035}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1192386,18 +1192385,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5a3017e45a67f7e4997c29e1482b9956, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1459405035
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1459405030}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d14f6a3d88d81d418a5d90d16392165, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1465749896
@@ -1192560,15 +1192547,15 @@ RectTransform:
   m_GameObject: {fileID: 1475078090}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.74, y: 1.74, z: 1.74}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1233502207}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.3632963, y: 0.70881253}
-  m_AnchorMax: {x: 0.67175925, y: 0.84681255}
-  m_AnchoredPosition: {x: -38.5, y: -332}
-  m_SizeDelta: {x: 1921.978, y: 610.9226}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 472.04004}
+  m_SizeDelta: {x: -1720, y: -1044.0774}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1475078092
 MonoBehaviour:
@@ -1192590,10 +1192577,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Level: 1'
+  m_text: "\u7B49\u7EA7: 1"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 34c5a0a2f29b1a541a882543896ef7ce, type: 2}
-  m_sharedMaterial: {fileID: -5216796118450996084, guid: 34c5a0a2f29b1a541a882543896ef7ce, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1192617,7 +1192604,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 29.6
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1192653,7 +1192640,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -44.68123, w: 748.19714}
+  m_margin: {x: 0, y: 0, z: -44.68123, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1192878,10 +1192865,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Main Menu
+  m_text: "\u8FD4\u56DE\u4E3B\u83DC\u5355"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1197988,10 +1197975,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: X  mins XX secs
+  m_text: "X  \u5206 XX \u79D2"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1198015,7 +1198002,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 200
+  m_fontSize: 136.25
   m_fontSizeBase: 72
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1198074,8 +1198061,8 @@ RectTransform:
   m_GameObject: {fileID: 1647926142}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.60395, y: 0.60395, z: 0.60395}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2120038005}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1198112,8 +1198099,8 @@ RectTransform:
   m_GameObject: {fileID: 1652977574}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2605207, y: 1.2605207, z: 1.2605207}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 861247933}
   - {fileID: 1269399134}
@@ -1198123,7 +1198110,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 232, y: 564}
+  m_AnchoredPosition: {x: 202, y: 115}
   m_SizeDelta: {x: 300, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1652977576
@@ -1198238,8 +1198225,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Upgrade Move Speed
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1198263,7 +1198250,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 25.3
+  m_fontSize: 26.3
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1198430,14 +1198417,14 @@ RectTransform:
   m_GameObject: {fileID: 1688657418}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.19, y: 1.19, z: 1.19}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1233502207}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -123.99997, y: -94}
+  m_AnchoredPosition: {x: -192, y: -164}
   m_SizeDelta: {x: 200, y: 35.922607}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1688657420
@@ -1198462,8 +1198449,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Coins: 0'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 34c5a0a2f29b1a541a882543896ef7ce, type: 2}
-  m_sharedMaterial: {fileID: -5216796118450996084, guid: 34c5a0a2f29b1a541a882543896ef7ce, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1198487,7 +1198474,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 29.6
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1198523,7 +1198510,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -44.68123, w: -21.100311}
+  m_margin: {x: 0, y: 0, z: -44.68123, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1198596,7 +1198583,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 0}
   m_Type: 0
-  m_PreserveAspect: 1
+  m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -1199003,7 +1198990,7 @@ MonoBehaviour:
     upgradeText: Final
   weaponLevel: 0
   statsUpdated: 0
-  icon: {fileID: 21300000, guid: 5cadbcdee1de3fd4bacc24940dcc7884, type: 3}
+  icon: {fileID: -1061488230, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
   damager: {fileID: 117065960}
 --- !u!1 &1829644721
 GameObject:
@@ -1199064,8 +1199051,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Quit Game
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
-  m_sharedMaterial: {fileID: 3764773601059719694, guid: 19ce2bead8aea0246b9574da68b5d760, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1199473,8 +1199460,8 @@ RectTransform:
   m_GameObject: {fileID: 1903486167}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.030869, y: 1.030869, z: 1.030869}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1019423006}
   - {fileID: 1065721002}
@@ -1199483,7 +1199470,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -343, y: 187}
+  m_AnchoredPosition: {x: -400, y: 0}
   m_SizeDelta: {x: 300, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1903486169
@@ -1199824,8 +1199811,8 @@ RectTransform:
   m_GameObject: {fileID: 1953152518}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2605207, y: 1.2605207, z: 1.2605207}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1678147879}
   - {fileID: 1187846941}
@@ -1199835,7 +1199822,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -213, y: 564}
+  m_AnchoredPosition: {x: -565, y: 115}
   m_SizeDelta: {x: 300, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1953152520
@@ -1200192,8 +1200179,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Value: 25 -> 30'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1200560,8 +1200547,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.0000061989, y: -48.191162}
-  m_SizeDelta: {x: 0, y: -334.28}
+  m_AnchoredPosition: {x: 0.0007324219, y: -48.191162}
+  m_SizeDelta: {x: -362.85, y: -334.28}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2120038006
 MonoBehaviour:

@@ -5,16 +5,16 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    public string firstLevelName; // The first level name. GK
+    public string firstLevelName; //The first 等级 name。
 
-    public void StartGame() // Start the game. GK
+    public void StartGame() //开始 the 游戏。
     {
-        SceneManager.LoadScene(firstLevelName); // Load the first level. GK
+        SceneManager.LoadScene(firstLevelName); //Load the first 等级。
     }
 
-    public void QuitGame() // Quit the game. GK
+    public void QuitGame() //退出 the 游戏。
     {
-        Application.Quit(); // Quit the game. GK
-        Debug.Log("I'm Quitting");
+        Application.Quit(); //退出 the 游戏。
+        Debug.Log("我要退出");
     }
 }

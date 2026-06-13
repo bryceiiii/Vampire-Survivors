@@ -4,53 +4,53 @@ using UnityEngine;
 
 public class CoinPickup : MonoBehaviour
 {
-    public int coinAmount = 1; // The value of the coin. D
-    private bool movingToPlayer; // Whether the experience should move to the player. GK
+    public int coinAmount = 1; //The value of the 金币。
+    private bool movingToPlayer; //Whether the 经验 should move to the 玩家。
 
-    public float moveSpeed; // The speed at which the experience moves. GK  
-    public float timeBetweenChecks; // The time between checks for the player. GK
+    public float moveSpeed; //The 速度 at which the 经验 moves。
+    public float timeBetweenChecks; //The 时间 between checks for the 玩家。
 
-    private float checkCounter; // The counter for the checks. GK
+    private float checkCounter; //The 计数器 for the checks。
 
-    private PlayerController player; // The variable to keep track of the player. GK
+    private PlayerController player; //The variable to keep track of the 玩家。
 
-    // Start is called before the first frame update
+    //Start 在第一帧更新前调用。
     void Start()
     {
         player = PlayerController.instance;
     }
 
-    // Update is called once per frame
+    //Update 每帧调用一次。
     void Update()
     {
-        if (movingToPlayer) // If the experience is moving to the player. GK
+        if (movingToPlayer) //如果经验 is moving to the 玩家。
         {
             transform.position = Vector3.MoveTowards(transform.position,
                 PlayerHealthController.instance.transform.position,
-                moveSpeed * Time.deltaTime); // Move the experience towards the player. GK
+                moveSpeed * Time.deltaTime); //Move the 经验 towards the 玩家。
         }
         else
         {
-            checkCounter -= Time.deltaTime; // Decrement the check counter. GK
-            if (checkCounter <= 0f) // If the check counter is less than or equal to 0. GK
+            checkCounter -= Time.deltaTime; //Decrement the 检查计数器。
+            if (checkCounter <= 0f) //如果检查计数器 is less than or equal to 0。
             {
-                checkCounter = timeBetweenChecks; // Reset the check counter. GK
+                checkCounter = timeBetweenChecks; //重置 the 检查计数器。
                 if (Vector3.Distance(transform.position, player.transform.position) <
-                    player.pickupRange) // If the distance between the experience and the player is less than the pickup range. GK
+                    player.pickupRange) //如果distance between the 经验 and the 玩家 is less than the 拾取范围。
                 {
-                    movingToPlayer = true; // Set movingToPlayer to true. GK
-                    moveSpeed += player.moveSpeed; // Add the player's move speed to the experience's move speed. GK
+                    movingToPlayer = true; //设置movingToPlayer to true。
+                    moveSpeed += player.moveSpeed; //将玩家's 移动速度 to the 经验's 移动速度。
                 }
             }
         }
     }
 
-    public void OnTriggerEnter2D(Collider2D collision) // When the experience collides with the player. GK
+    public void OnTriggerEnter2D(Collider2D collision) //当the 经验 碰撞 with the 玩家。
     {
-        if (collision.tag == "Player") // If the player collides with the experience. GK
+        if (collision.tag == "Player") //如果玩家 碰撞 with the 经验。
         {
             CoinController.instance.AddCoins(coinAmount);
-            Destroy(gameObject); // Destroy the experience. GK
+            Destroy(gameObject); //销毁the 经验。
         }
     }
 }

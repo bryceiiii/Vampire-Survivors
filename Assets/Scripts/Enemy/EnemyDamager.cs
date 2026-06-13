@@ -4,95 +4,95 @@ using UnityEngine;
 
 public class EnemyDamager : MonoBehaviour
 {
-    public float damageAmount; // The amount of damage the enemy deals. AK
-    public float lifeTime, growSpeed = 5f; // The lifetime of the enemy and the speed at which the enemy grows. AK
-    private Vector3 targetSize; // The target size of the enemy. AK
-    public bool shouldKnockBack; // Should the enemy knock back the player. AK
-    public bool destroyParent; // Should the parent be destroyed. AK
-    public bool damageOverTime; // Should the damage be dealt over time. GK
-    public float timeBetweenDamage; // The time between damage. GK
-    private float damageCounter; // The counter for the damage. GK
-    private List<EnemyController> enemiesInRange = new List<EnemyController>(); // The list of enemies in range. GK
-    public bool destroyOnImpact; // Should the enemy be destroyed on impact. GK
+    public float damageAmount; //The 数量 of 伤害 the 敌人 deals。
+    public float lifeTime, growSpeed = 5f; //The lifetime of the 敌人 and the 速度 at which the 敌人 grows。
+    private Vector3 targetSize; //The 目标大小 of the 敌人。
+    public bool shouldKnockBack; //Should the 敌人 knock back the 玩家。
+    public bool destroyParent; //Should the 父对象 be 销毁。
+    public bool damageOverTime; //Should the 伤害 be dealt over 时间。
+    public float timeBetweenDamage; //The 时间 between 伤害。
+    private float damageCounter; //The 计数器 for the 伤害。
+    private List<EnemyController> enemiesInRange = new List<EnemyController>(); //enemies in 范围。
+    public bool destroyOnImpact; //Should the 敌人 be 销毁 on impact。
     void Start()
     {
-        //Destroy(gameObject, lifeTime); // Destroy the enemy after the lifetime. AK
+        //销毁(gameObject, lifeTime); // 销毁 the 敌人 after the lifetime。
 
-        targetSize = transform.localScale; // Set the target size to the current scale. AK
-        transform.localScale = Vector3.zero; // Set the scale to zero. AK
+        targetSize = transform.localScale; //设置目标大小 to the 当前 scale。
+        transform.localScale = Vector3.zero; //设置scale to zero。
     }
 
     void Update()
     {
-        transform.localScale = Vector3.MoveTowards(transform.localScale, targetSize, growSpeed * Time.deltaTime); // Grow the enemy towards the target size. AK
+        transform.localScale = Vector3.MoveTowards(transform.localScale, targetSize, growSpeed * Time.deltaTime); //Grow the 敌人 towards the 目标大小。
 
-        lifeTime -= Time.deltaTime; // Decrease the lifetime. AK
+        lifeTime -= Time.deltaTime; //减少lifetime。
 
-        if(lifeTime <= 0) // If the lifetime is less than or equal to 0. AK
+        if(lifeTime <= 0) //如果lifetime is less than or equal to 0。
         {
-            targetSize = Vector3.zero; // Set the target size to zero. AK
+            targetSize = Vector3.zero; //设置目标大小 to zero。
 
-            if(transform.localScale.x == 0f) // If the scale is zero. AK
+            if(transform.localScale.x == 0f) //如果scale is zero。
             {
-                Destroy(gameObject); // Destroy the enemy. AK
+                Destroy(gameObject); //销毁the 敌人。
 
-                if(destroyParent) // If the parent should be destroyed. AK
+                if(destroyParent) //如果父对象 should be 销毁。
                 {
-                    Destroy(transform.parent.gameObject); // Destroy the parent. AK
+                    Destroy(transform.parent.gameObject); //销毁the 父对象。
                 }
             }
         }
 
-        if (damageOverTime == true) // If the damage is over time. GK
+        if (damageOverTime == true) //如果伤害 is over 时间。
         {
-            damageCounter -= Time.deltaTime; // Decrease the damage counter. GK
-            if(damageCounter <= 0) // If the damage counter is less than or equal to 0. GK
+            damageCounter -= Time.deltaTime; //减少伤害计数器。
+            if(damageCounter <= 0) //如果伤害计数器 is less than or equal to 0。
             {
-                damageCounter = timeBetweenDamage; // Reset the damage counter. GK
-                for(int i = 0; i < enemiesInRange.Count; i++) // For each enemy in range. GK
+                damageCounter = timeBetweenDamage; //重置 the 伤害计数器。
+                for(int i = 0; i < enemiesInRange.Count; i++) //对于每个敌人 in 范围。
                 {
-                    if (enemiesInRange[i] != null) // If the enemy is not null. GK
+                    if (enemiesInRange[i] != null) //如果敌人 is not null。
                     {
-                        enemiesInRange[i].TakeDamage(damageAmount, shouldKnockBack); // Take damage. GK
+                        enemiesInRange[i].TakeDamage(damageAmount, shouldKnockBack); //Take 伤害。
                     }
-                    else // If the enemy is null. GK
+                    else //如果敌人 is null。
                     {
-                        enemiesInRange.RemoveAt(i); // Remove the enemy from the list. GK
-                        i--; // Decrease the counter. GK
+                        enemiesInRange.RemoveAt(i); //Remove the 敌人 from the 列表。
+                        i--; //减少计数器。
                     }
                 }
             }
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D collision) // When the enemy collides with something. GK
+    private void OnTriggerEnter2D(Collider2D collision) //当the 敌人 碰撞 with something。
     {
-        if(damageOverTime == false) // If the damage is not over time. GK
+        if(damageOverTime == false) //如果伤害 is not over 时间。
         {
-            if(collision.tag == "Enemy") // If the enemy collides with the player. GK
+            if(collision.tag == "Enemy") //如果敌人 碰撞 with the 玩家。
             {
-                collision.GetComponent<EnemyController>().TakeDamage(damageAmount, shouldKnockBack); // Take damage. GK
-                if(destroyOnImpact) // If the enemy should be destroyed on impact. GK
+                collision.GetComponent<EnemyController>().TakeDamage(damageAmount, shouldKnockBack); //Take 伤害。
+                if(destroyOnImpact) //如果敌人 should be 销毁 on impact。
                 {
-                    Destroy(gameObject); // Destroy the enemy. GK
+                    Destroy(gameObject); //销毁the 敌人。
                 }
             }
         }
-        else // If the damage is over time. GK
+        else //如果伤害 is over 时间。
         {
-            if(collision.tag == "Enemy") // If the enemy collides with the player. GK
+            if(collision.tag == "Enemy") //如果敌人 碰撞 with the 玩家。
             {
-                enemiesInRange.Add(collision.GetComponent<EnemyController>()); // Add the enemy to the list. GK
+                enemiesInRange.Add(collision.GetComponent<EnemyController>()); //将敌人 to the 列表。
             }
         }
     }
-    private void OnTriggerExit2D(Collider2D collision) // When the enemy exits a collision. GK
+    private void OnTriggerExit2D(Collider2D collision) //当the 敌人 exits a 碰撞。
     {
-        if(damageOverTime) // If the damage is over time. GK
+        if(damageOverTime) //如果伤害 is over 时间。
         {
-            if(collision.tag == "Enemy") // If the enemy exits a collision. GK
+            if(collision.tag == "Enemy") //如果敌人 exits a 碰撞。
             {
-                enemiesInRange.Remove(collision.GetComponent<EnemyController>()); // Remove the enemy from the list. GK
+                enemiesInRange.Remove(collision.GetComponent<EnemyController>()); //Remove the 敌人 from the 列表。
             }
         }
     }

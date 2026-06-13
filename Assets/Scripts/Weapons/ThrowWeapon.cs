@@ -4,18 +4,18 @@ using UnityEngine;
 
 public class ThrowWeapon : MonoBehaviour
 {
-    public float throwPower; // The power of the throw. GK
-    public Rigidbody2D theRB; // The rigidbody of the weapon. GK
-    public float rotateSpeed; // The speed of rotation. GK
-    // Start is called before the first frame update
+    public float throwPower; //The power of the throw。
+    public Rigidbody2D theRB; //The rigidbody of the 武器。
+    public float rotateSpeed; //The 速度 of rotation。
+    //Start 在第一帧更新前调用。
     void Start()
     {
-        theRB.velocity = new Vector2(Random.Range(-throwPower,throwPower), throwPower); // Set the velocity of the rigidbody. GK
+        theRB.velocity = new Vector2(Random.Range(-throwPower,throwPower), throwPower); //设置velocity of the rigidbody。
     }
 
-    // Update is called once per frame
+    //Update 每帧调用一次。
     void Update()
     {
-        transform.rotation = Quaternion.Euler(0f,0f,transform.rotation.eulerAngles.z + (rotateSpeed * 360f * Time.deltaTime * Mathf.Sign(theRB.velocity.x))); // Rotate the weapon. GK
+        transform.rotation = Quaternion.Euler(0f,0f,transform.rotation.eulerAngles.z + (rotateSpeed * 360f * Time.deltaTime * Mathf.Sign(theRB.velocity.x))); //Rotate the 武器。
     }
 }

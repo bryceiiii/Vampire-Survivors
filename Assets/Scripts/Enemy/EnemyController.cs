@@ -4,100 +4,100 @@ using UnityEngine;
 
 public class EnemyController : MonoBehaviour
 {
-    public Rigidbody2D theRB; // The rigidbody component. AK
-    public float moveSpeed; // The speed at which the enemy moves. AK
-    private Transform target; // The target that the enemy will follow. AK
-    public float damage; // The damage that the enemy deals. AK
-    public float hitWaitTime = 1f; // The time to wait before the enemy can hit the player again. AK
-    private float hitCounter; // The counter for the hit wait time. AK
-    public float health = 5f; // The health of the enemy. AK
-    public float knockBackTime = .5f; // The time to knock back the enemy. AK
-    private float knockBackCounter; // The counter for the knock back time. AK
-    public int expToGive = 1; // The experience to give when the enemy is destroyed. GK
-    public int coinValue = 1; // The value of the coin. D
-    public float coinDropRate = 0.5f; // The rate at which the coin drops. D
+    public Rigidbody2D theRB; //The rigidbody component。
+    public float moveSpeed; //The 速度 at which the 敌人 moves。
+    private Transform target; //The 目标 that the 敌人 will follow。
+    public float damage; //The 伤害 that the 敌人 deals。
+    public float hitWaitTime = 1f; //The 时间 to wait before the 敌人 can hit the 玩家 again。
+    private float hitCounter; //The 计数器 for the 击中等待时间。
+    public float health = 5f; //The 生命值 of the 敌人。
+    public float knockBackTime = .5f; //The 时间 to knock back the 敌人。
+    private float knockBackCounter; //The 计数器 for the 击退时间。
+    public int expToGive = 1; //The 经验 to give when the 敌人 is 销毁。
+    public int coinValue = 1; //The value of the 金币。
+    public float coinDropRate = 0.5f; //The 速率 at which the 金币 drops。
 
     void Start()
     {
-        //target = FindObjectOfType<PlayerController>().transform; // Find the player and set it as the target. AK
-        target = PlayerHealthController.instance.transform; // Find the player and set it as the target. AK
+        //目标 = FindObjectOfType<PlayerController>().transform; // Find the 玩家 and 设置 it as the 目标。
+        target = PlayerHealthController.instance.transform; //Find the 玩家 and 设置 it as the 目标。
     }
 
     void Update()
     {
-        if (PlayerController.instance.gameObject.activeSelf == true) // If the player is not active. GK
+        if (PlayerController.instance.gameObject.activeSelf == true) //如果玩家 is not 激活。
         {
-            if (knockBackCounter > 0) // If the knock back counter is greater than 0. AK
+            if (knockBackCounter > 0) //如果knock back 计数器 is greater than 0。
             {
-                knockBackCounter -= Time.deltaTime; // Decrease the knock back counter. AK
+                knockBackCounter -= Time.deltaTime; //减少knock back 计数器。
 
-                if (moveSpeed > 0) // If the move speed is greater than 0. AK
+                if (moveSpeed > 0) //如果移动速度 is greater than 0。
                 {
-                    moveSpeed = -moveSpeed * 2f; // Set the move speed to the negative move speed times 2. AK
+                    moveSpeed = -moveSpeed * 2f; //设置移动速度 to the negative 移动速度 times 2。
                 }
 
-                if (knockBackCounter <= 0) // If the knock back counter is less than or equal to 0. AK
+                if (knockBackCounter <= 0) //如果knock back 计数器 is less than or equal to 0。
                 {
                     moveSpeed = Mathf.Abs(moveSpeed *
-                                          .5f); // Set the move speed to the negative move speed times 0.5. AK
+                                          .5f); //设置移动速度 to the negative 移动速度 times 0.5。
                 }
             }
 
             theRB.velocity =
-                (target.position - transform.position).normalized * moveSpeed; // Move the enemy towards the target. AK
+                (target.position - transform.position).normalized * moveSpeed; //Move the 敌人 towards the 目标。
 
-            if (hitCounter > 0) // If the hit counter is greater than 0. AK
+            if (hitCounter > 0) //如果hit 计数器 is greater than 0。
             {
-                hitCounter -= Time.deltaTime; // Decrease the hit counter. AK
+                hitCounter -= Time.deltaTime; //减少hit 计数器。
             }
         }
         else
         {
-            theRB.velocity = Vector2.zero; // Set the velocity to 0. GK
+            theRB.velocity = Vector2.zero; //设置velocity to 0。
         }
     }
 
-    private void OnCollisionEnter2D(Collision2D collision) // When the enemy collides with something. AK
+    private void OnCollisionEnter2D(Collision2D collision) //当the 敌人 碰撞 with something。
     {
-        if (collision.gameObject.tag == "Player" && hitCounter <= 0f) // If the enemy collides with the player. AK
+        if (collision.gameObject.tag == "Player" && hitCounter <= 0f) //如果敌人 碰撞 with the 玩家。
         {
-            PlayerHealthController.instance.TakeDamage(damage); // Take 10 damage. AK
+            PlayerHealthController.instance.TakeDamage(damage); //Take 10 伤害。
 
-            hitCounter = hitWaitTime; // Set the hit counter to the hit wait time. AK
+            hitCounter = hitWaitTime; //设置hit 计数器 to the 击中等待时间。
         }
     }
 
-    public void TakeDamage(float damageToTake) // Function to take damage. AK
+    public void TakeDamage(float damageToTake) //Take 伤害。
     {
-        health -= damageToTake; // Decrease the health by the damage. AK
+        health -= damageToTake; //减少生命值 by the 伤害。
 
-        if (health <= 0) // If the health is less than or equal to 0. AK
+        if (health <= 0) //如果生命值 is less than or equal to 0。
         {
-            Destroy(gameObject); // Destroy the enemy. AK
+            Destroy(gameObject); //销毁the 敌人。
             ExperienceLevelController.instance.SpawnExp(transform.position,
-                expToGive); // Set the experience when the enemy is destroyed. GK
-            if (Random.value <= coinDropRate) // If the random value is less than or equal to the coin drop rate. D
+                expToGive); //设置经验 when the 敌人 is 销毁。
+            if (Random.value <= coinDropRate) //如果随机值 is less than or equal to the 金币 drop 速率。
             {
-                CoinController.instance.DropCoin(transform.position, coinValue); // Drop the coin. D
+                CoinController.instance.DropCoin(transform.position, coinValue); //Drop the 金币。
             }
 
-            SFXManager.instance.PlaySFXPitched(0); // Play the sound effect. D
+            SFXManager.instance.PlaySFXPitched(0); //播放音效。
         }
         else
         {
-            SFXManager.instance.PlaySFXPitched(1); // Play the sound effect. D
+            SFXManager.instance.PlaySFXPitched(1); //播放音效。
         }
 
-        DamageNumberController.instance.SpawnDamage(damageToTake, transform.position); // Spawn the damage number. AK
+        DamageNumberController.instance.SpawnDamage(damageToTake, transform.position); //生成the 伤害数字。
     }
 
-    public void TakeDamage(float damageToTake, bool shouldKnockBack) // Function to take damage. AK
+    public void TakeDamage(float damageToTake, bool shouldKnockBack) //Take 伤害。
     {
-        TakeDamage(damageToTake); // Take damage. AK
+        TakeDamage(damageToTake); //Take 伤害。
 
-        if (shouldKnockBack == true) // If the enemy should be knocked back. AK
+        if (shouldKnockBack == true) //如果敌人 should be knocked back。
         {
-            knockBackCounter = knockBackTime; // Set the knock back counter to the knock back time. AK
+            knockBackCounter = knockBackTime; //设置knock back 计数器 to the 击退时间。
         }
     }
 }

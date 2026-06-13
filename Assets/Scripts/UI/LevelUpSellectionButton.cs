@@ -9,50 +9,50 @@ public class LevelUpSellectionButton : MonoBehaviour
 {
     
 
-    public TMP_Text upgradeDescText, nameLevelText; // The upgrade description text and the name level text. GK 
+    public TMP_Text upgradeDescText, nameLevelText; //The 升级描述文本 and the 名称等级文本。
 
-    public Image weaponIcon; // The weapon icon. GK
-    private Weapon assignedWeapon; // The assigned weapon. GK   
-    public void UpdateButtonDisplay(Weapon theWeapon) // Function to update the button display. GK
+    public Image weaponIcon; //The 武器图标。
+    private Weapon assignedWeapon; //The 已分配 武器。
+    public void UpdateButtonDisplay(Weapon theWeapon) //更新 the 按钮显示。
     {
-        if(theWeapon.gameObject.activeSelf == true) // If the weapon game object is not active. GK
+        if(theWeapon.gameObject.activeSelf == true) //如果武器 游戏 object is not 激活。
         {
-            upgradeDescText.text = theWeapon.stats[theWeapon.weaponLevel].upgradeText; // Set the upgrade description text to the weapon upgrade text. GK
-            weaponIcon.sprite = theWeapon.icon; // Set the weapon icon to the weapon icon. GK
-            nameLevelText.text = theWeapon.name + " - Lvl " + theWeapon.weaponLevel; // Set the name level text to the weapon name and level. GK
+            upgradeDescText.text = theWeapon.stats[theWeapon.weaponLevel].upgradeText; //设置升级描述文本 to the 武器 upgrade 文本。
+            weaponIcon.sprite = theWeapon.icon; //设置武器图标 to the 武器图标。
+            nameLevelText.text = theWeapon.name + " - 等级 " + theWeapon.weaponLevel; //设置名称等级文本 to the 武器 name and 等级。
 
         }
         else
         {
-            upgradeDescText.text= "Unlock " + theWeapon.name; // Set the upgrade description text to unlock the weapon name. GK
-            weaponIcon.sprite = theWeapon.icon; // Set the weapon icon to the weapon icon. GK
-            nameLevelText.text= theWeapon.name; // Set the name level text to the weapon name and locked. GK
+            upgradeDescText.text= "解锁 " + theWeapon.name; //设置升级描述文本 to unlock the 武器 name。
+            weaponIcon.sprite = theWeapon.icon; //设置武器图标 to the 武器图标。
+            nameLevelText.text= theWeapon.name; //设置名称等级文本 to the 武器 name and locked。
         }
-        assignedWeapon = theWeapon; // Set the assigned weapon to the weapon. GK
+        assignedWeapon = theWeapon; //设置已分配 武器 to the 武器。
     }
-    public void SelectUpgrade() // Function to select the upgrade. GK
+    public void SelectUpgrade() //Select the upgrade。
     {
-        if(assignedWeapon != null) // If the assigned weapon is not null. GK
+        if(assignedWeapon != null) //如果已分配 武器 is not null。
         {
-            if(assignedWeapon.gameObject.activeSelf == true) // If the assigned weapon game object is active. GK
+            if(assignedWeapon.gameObject.activeSelf == true) //如果已分配 武器 游戏 object is 激活。
             {
-                assignedWeapon.LevelUp(); // Level up the weapon. GK
+                assignedWeapon.LevelUp(); //等级 up the 武器。
             }
             else
             {
               PlayerController.instance.AddWeapon(assignedWeapon);
             }
-            UIController.instance.levelUpPanel.SetActive(false); // Set the level up panel to false. GK
-            Time.timeScale = 1f; // Set the timescale to 1. GK
+            UIController.instance.levelUpPanel.SetActive(false); //设置升级面板 to false。
+            Time.timeScale = 1f; //设置timescale to 1。
         }
     }
-    // Start is called before the first frame update
+    //Start 在第一帧更新前调用。
     void Start()
     {
         
     }
 
-    // Update is called once per frame
+    //Update 每帧调用一次。
     void Update()
     {
         

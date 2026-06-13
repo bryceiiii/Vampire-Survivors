@@ -4,15 +4,15 @@ using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
-    private Transform target; // The target that the camera will follow. AK
+    private Transform target; //The 目标 that the camera will follow。
 
     void Start()
     {
-        target = FindObjectOfType<PlayerController>().transform; // Find the player and set it as the target. AK
+        target = FindObjectOfType<PlayerController>().transform; //Find the 玩家 and 设置 it as the 目标。
     }
 
-    void LateUpdate() // LateUpdate is called after all Update functions have been called. AK
+    void LateUpdate() //LateUpdate 在所有 Update 函数调用后执行。
     {
-        transform.position = new Vector3(target.position.x, target.position.y, transform.position.z); // Set the camera's position to the target's position. AK
+        transform.position = new Vector3(target.position.x, target.position.y, transform.position.z); //将相机位置设置为目标位置。
     }
 }

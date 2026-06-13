@@ -4,12 +4,12 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    public float moveSpeed; // The move speed of the projectile. GK
+    public float moveSpeed; //The 移动速度 of the projectile。
    
 
-    // Update is called once per frame
+    //Update 每帧调用一次。
     void Update()
     {
-        transform.position += transform.up * moveSpeed * Time.deltaTime; // Move the projectile. GK
+        transform.position += transform.up * moveSpeed * Time.deltaTime; //Move the projectile。
     }
 }

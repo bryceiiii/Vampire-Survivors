@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class CoinController : MonoBehaviour
 {
-    public static CoinController instance; // Singleton D
+    public static CoinController instance; //单例实例。
 
     public void Awake()
     {
@@ -15,11 +15,11 @@ public class CoinController : MonoBehaviour
     public int currentCoins;
     public CoinPickup coin;
 
-    public void AddCoins(int coinsToAdd) // Add coins. D
+    public void AddCoins(int coinsToAdd) //增加金币。
     {
-        currentCoins += coinsToAdd; // Add the coins. D
-        UIController.instance.UpdateCoins(); // Update the coins. D
-        SFXManager.instance.PlaySFXPitched(2); // Play the sound effect. GK
+        currentCoins += coinsToAdd; //累加金币。
+        UIController.instance.UpdateCoins(); //刷新金币显示。
+        SFXManager.instance.PlaySFXPitched(2); //播放音效。
     }
     public void DropCoin(Vector3 position, int value)
     {
@@ -27,17 +27,17 @@ public class CoinController : MonoBehaviour
         newCoin.coinAmount = value;
         newCoin.gameObject.SetActive(true);
     }
-    public void SpendCoins(int coinsToSpend) // Spend coins. GK
+    public void SpendCoins(int coinsToSpend) //花费金币。
     {
-        currentCoins -= coinsToSpend; // Subtract the coins. GK
-        UIController.instance.UpdateCoins(); // Update the coins. GK
+        currentCoins -= coinsToSpend; //扣除金币。
+        UIController.instance.UpdateCoins(); //刷新金币显示。
     }
-    // Start is called before the first frame update
+    //在第一帧前调用一次。
     void Start()
     {
     }
 
-    // Update is called once per frame
+    //每帧调用一次。
     void Update()
     {
     }

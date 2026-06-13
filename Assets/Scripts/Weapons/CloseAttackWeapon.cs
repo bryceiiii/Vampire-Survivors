@@ -5,55 +5,55 @@ using UnityEngine;
 
 public class CloseAttackWeapon : Weapon
 {
-    public EnemyDamager damager; // The enemy damager. GK
-    private float attackCounter, direction; // The counter for the attack and the direction. GK
+    public EnemyDamager damager; //The 敌人 damager。
+    private float attackCounter, direction; //The 计数器 for the attack and the direction。
     
-    // Start is called before the first frame update
+    //Start 在第一帧更新前调用。
     void Start()
     {
-        SetStats();// Set the stats. GK
+        SetStats();//设置stats。
     }
 
-    // Update is called once per frame
+    //Update 每帧调用一次。
     void Update()
     {
-        if (statsUpdated == true) // If the stats are updated. GK
+        if (statsUpdated == true) //如果stats are updated。
         {
-            statsUpdated = false; // Set the stats updated to false. GK
-            SetStats(); // Set the stats. GK
+            statsUpdated = false; //设置属性已更新 to false。
+            SetStats(); //设置stats。
         }
-        attackCounter -= Time.deltaTime; // Decrease the attack counter. GK
-        if (attackCounter <= 0) // If the attack counter is less than or equal to 0. GK
+        attackCounter -= Time.deltaTime; //减少attack 计数器。
+        if (attackCounter <= 0) //如果attack 计数器 is less than or equal to 0。
         {
-            attackCounter = stats[weaponLevel].timeBetweenAttacks; // Reset the attack counter. GK
-            direction =  Input.GetAxisRaw("Horizontal"); // Get the direction. GK
-            if(direction != 0) // If the horizontal axis is not 0. GK
+            attackCounter = stats[weaponLevel].timeBetweenAttacks; //重置 the attack 计数器。
+            direction =  Input.GetAxisRaw("Horizontal"); //Get the direction。
+            if(direction != 0) //如果horizontal axis is not 0。
             {
-                if (direction > 0) // If the horizontal axis is greater than 0. GK
+                if (direction > 0) //如果horizontal axis is greater than 0。
                 {
-                    damager.transform.rotation = Quaternion.identity; // Set the rotation of the damager. GK
+                    damager.transform.rotation = Quaternion.identity; //设置rotation of the damager。
                 }
-                else // If the horizontal axis is less than 0. GK
+                else //如果horizontal axis is less than 0。
                 {
-                    damager.transform.rotation = Quaternion.Euler(0f, 0f, 180f); // Set the rotation of the damager. GK
+                    damager.transform.rotation = Quaternion.Euler(0f, 0f, 180f); //设置rotation of the damager。
                 }
             }
-            Instantiate(damager, damager.transform.position, damager.transform.rotation,transform).gameObject.SetActive(true); // Instantiate the damager at the position and rotation. GK
-            for (int i=1; i< stats[weaponLevel].amount; i++) // For each attack. GK
+            Instantiate(damager, damager.transform.position, damager.transform.rotation,transform).gameObject.SetActive(true); //Instantiate the damager at the 位置 and rotation。
+            for (int i=1; i< stats[weaponLevel].amount; i++) //对于每个attack。
             {
-                float rot = (360f / stats[weaponLevel].amount) * i; // Calculate the rotation. GK
-                Instantiate(damager, damager.transform.position, Quaternion.Euler(0f,0f,damager.transform.rotation.eulerAngles.z+rot), transform).gameObject.SetActive(true); // Instantiate the damager at the position and rotation. GK
+                float rot = (360f / stats[weaponLevel].amount) * i; //Calculate the rotation。
+                Instantiate(damager, damager.transform.position, Quaternion.Euler(0f,0f,damager.transform.rotation.eulerAngles.z+rot), transform).gameObject.SetActive(true); //Instantiate the damager at the 位置 and rotation。
             }
-            SFXManager.instance.PlaySFXPitched(9); // Play the sound effect. GK
+            SFXManager.instance.PlaySFXPitched(9); //播放音效。
 
         }
     }
-    void SetStats() // Function to set the stats of the weapon. GK
+    void SetStats() //设置 the stats of the 武器。
     {
-        damager.damageAmount = stats[weaponLevel].damage; // Set the damage amount of the damager to the damage of the weapon. GK
-        damager.lifeTime = stats[weaponLevel].duration; // Set the life time of the damager to the duration of the weapon. GK
-        damager.transform.localScale = Vector3.one * stats[weaponLevel].range; // Set the scale of the damager to the range of the weapon. GK
-        attackCounter = 0f; // Reset the attack counter. GK
+        damager.damageAmount = stats[weaponLevel].damage; //设置伤害量 of the damager to the 伤害 of the 武器。
+        damager.lifeTime = stats[weaponLevel].duration; //设置生命周期 of the damager to the 持续时间 of the 武器。
+        damager.transform.localScale = Vector3.one * stats[weaponLevel].range; //设置scale of the damager to the 范围 of the 武器。
+        attackCounter = 0f; //重置 the attack 计数器。
         
     }
 }

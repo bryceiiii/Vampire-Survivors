@@ -4,41 +4,41 @@ using UnityEngine;
 
 public class WeaponThrower : Weapon
 {
-    public EnemyDamager damager; // The enemy damager. GK
-    private float throwCounter; // The counter for the throw. GK
+    public EnemyDamager damager; //The 敌人 damager。
+    private float throwCounter; //The 计数器 for the throw。
     
-    // Start is called before the first frame update
+    //Start 在第一帧更新前调用。
     void Start()
     {
         
     }
 
-    // Update is called once per frame
+    //Update 每帧调用一次。
     void Update()
     {
-        if(statsUpdated == true) // If the stats are updated. GK
+        if(statsUpdated == true) //如果stats are updated。
         {
-            statsUpdated = false; // Set the stats updated to false. GK
-            SetStats(); // Set the stats. GK
+            statsUpdated = false; //设置属性已更新 to false。
+            SetStats(); //设置stats。
         }
-        throwCounter -= Time.deltaTime; // Decrease the throw counter. GK
+        throwCounter -= Time.deltaTime; //减少throw 计数器。
         if (throwCounter <= 0)
         {
-            throwCounter = stats[weaponLevel].timeBetweenAttacks; // Reset the throw counter. GK
+            throwCounter = stats[weaponLevel].timeBetweenAttacks; //重置 the throw 计数器。
             for (int i = 0; i < stats[weaponLevel].amount; i++)
             {
-                Instantiate(damager, damager.transform.position, damager.transform.rotation).gameObject.SetActive(true); // Instantiate the damager at the position and rotation. GK
+                Instantiate(damager, damager.transform.position, damager.transform.rotation).gameObject.SetActive(true); //Instantiate the damager at the 位置 and rotation。
 
             }
 
-            SFXManager.instance.PlaySFXPitched(4); // Play the sound effect. GK
+            SFXManager.instance.PlaySFXPitched(4); //播放音效。
         }
     }
-    void SetStats() // Function to set the stats of the weapon. GK
+    void SetStats() //设置 the stats of the 武器。
     {
-        damager.damageAmount = stats[weaponLevel].damage; // Set the damage amount of the damager to the damage of the weapon. GK
-        damager.lifeTime = stats[weaponLevel].duration; // Set the life time of the damager to the duration of the weapon. GK
-        damager.transform.localScale = Vector3.one * stats[weaponLevel].range; // Set the scale of the damager to the range of the weapon. GK
-        throwCounter = 0f; // Reset the throw counter. GK
+        damager.damageAmount = stats[weaponLevel].damage; //设置伤害量 of the damager to the 伤害 of the 武器。
+        damager.lifeTime = stats[weaponLevel].duration; //设置生命周期 of the damager to the 持续时间 of the 武器。
+        damager.transform.localScale = Vector3.one * stats[weaponLevel].range; //设置scale of the damager to the 范围 of the 武器。
+        throwCounter = 0f; //重置 the throw 计数器。
     }
 }

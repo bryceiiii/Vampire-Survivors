@@ -5,39 +5,39 @@ using UnityEngine;
 
 public class ZoneWeapon : Weapon
 {
-    public EnemyDamager damager; // The enemy damager. GK
-    private float spawnTime, spawnCounter; // The time between spawning and the counter for the spawn time. GK
-    // Start is called before the first frame update
+    public EnemyDamager damager; //The 敌人 damager。
+    private float spawnTime, spawnCounter; //The 时间 between spawning and the 计数器 for the 生成时间。
+    //Start 在第一帧更新前调用。
     void Start()
     {
         SetStats();
     }
 
-    // Update is called once per frame
+    //Update 每帧调用一次。
     void Update()
     {
-        if (statsUpdated == true) // If the stats are updated. GK
+        if (statsUpdated == true) //如果stats are updated。
         {
-            statsUpdated = false; // Set the stats updated to false. GK
-            SetStats(); // Set the stats. GK
+            statsUpdated = false; //设置属性已更新 to false。
+            SetStats(); //设置stats。
         }
-        spawnCounter -= Time.deltaTime; // Decrease the spawn counter. GK
-        if (spawnCounter <= 0) // If the spawn counter is less than or equal to 0. GK
+        spawnCounter -= Time.deltaTime; //减少生成计数器。
+        if (spawnCounter <= 0) //如果生成计数器 is less than or equal to 0。
         {
-            spawnCounter = spawnTime; // Reset the spawn counter. GK
-            Instantiate(damager, damager.transform.position, Quaternion.identity, transform).gameObject.SetActive(true); // Instantiate the damager at the position. GK
-            SFXManager.instance.PlaySFXPitched(10); // Play the sound effect. GK
+            spawnCounter = spawnTime; //重置 the 生成计数器。
+            Instantiate(damager, damager.transform.position, Quaternion.identity, transform).gameObject.SetActive(true); //Instantiate the damager at the 位置。
+            SFXManager.instance.PlaySFXPitched(10); //播放音效。
 
         }
     }
 
-    void SetStats() // Function to set the stats of the weapon. GK
+    void SetStats() //设置 the stats of the 武器。
     {
-        damager.damageAmount = stats[weaponLevel].damage; // Set the damage amount of the damager to the damage of the weapon. GK
-        damager.lifeTime = stats[weaponLevel].duration; // Set the life time of the damager to the duration of the weapon. GK
-        damager.timeBetweenDamage = stats[weaponLevel].speed; // Set the time between damage to the speed of the weapon. GK
-        damager.transform.localScale = Vector3.one * stats[weaponLevel].range; // Set the scale of the damager to the range of the weapon. GK\
-        spawnTime = stats[weaponLevel].timeBetweenAttacks; // Set the spawn time to the time between attacks of the weapon. GK
-        spawnCounter = 0f; // Reset the spawn counter. GK
+        damager.damageAmount = stats[weaponLevel].damage; //设置伤害量 of the damager to the 伤害 of the 武器。
+        damager.lifeTime = stats[weaponLevel].duration; //设置生命周期 of the damager to the 持续时间 of the 武器。
+        damager.timeBetweenDamage = stats[weaponLevel].speed; //设置时间 between 伤害 to the 速度 of the 武器。
+        damager.transform.localScale = Vector3.one * stats[weaponLevel].range; //设置scale of the damager to the 范围 of the 武器. GK\。
+        spawnTime = stats[weaponLevel].timeBetweenAttacks; //设置生成时间 to the 时间 between attacks of the 武器。
+        spawnCounter = 0f; //重置 the 生成计数器。
     }
 }

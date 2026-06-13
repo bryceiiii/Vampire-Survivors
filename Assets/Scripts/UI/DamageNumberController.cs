@@ -4,17 +4,17 @@ using UnityEngine;
 
 public class DamageNumberController : MonoBehaviour
 {
-    public static DamageNumberController instance; // The instance of the damage number controller. AK
+    public static DamageNumberController instance; //The instance of the 伤害数字 controller。
 
-    private void Awake() // When the script is loaded. AK
+    private void Awake() //当the script is loaded。
     {
-        instance = this; // Set the instance to this. AK
+        instance = this; //设置instance to this。
     }
 
-    public DamageNumber numberToSpawn; // The damage number to spawn. AK
-    public Transform numberCanvas; // The canvas to spawn the damage number on. AK
+    public DamageNumber numberToSpawn; //The 伤害数字 to 生成。
+    public Transform numberCanvas; //The canvas to 生成 the 伤害数字 on。
 
-    private List<DamageNumber> numberPool = new List<DamageNumber>(); // The pool of damage numbers. AK
+    private List<DamageNumber> numberPool = new List<DamageNumber>(); //The pool of 伤害 numbers。
 
     void Start()
     {
@@ -23,46 +23,46 @@ public class DamageNumberController : MonoBehaviour
 
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.U)) // If the U key is pressed. AK
+        if(Input.GetKeyDown(KeyCode.U)) //如果U key is pressed。
         {
-            SpawnDamage(57f, new Vector3(4, 3, 0)); // Spawn damage. AK
+            SpawnDamage(57f, new Vector3(4, 3, 0)); //生成伤害。
         }
     }
 
-    public void SpawnDamage(float damageAmount, Vector3 location) // Function to spawn damage. AK
+    public void SpawnDamage(float damageAmount, Vector3 location) //生成 伤害。
     {
-        int rounded = Mathf.RoundToInt(damageAmount); // Round the damage amount. AK
+        int rounded = Mathf.RoundToInt(damageAmount); //Round the 伤害量。
 
-        //DamageNumber newDamage = Instantiate(numberToSpawn, location, Quaternion.identity, numberCanvas); // Instantiate the damage number. AK
+        //DamageNumber newDamage = Instantiate(numberToSpawn, location, Quaternion.identity, numberCanvas); // Instantiate the 伤害数字。
 
-        DamageNumber newDamage = GetFromPool(); //  Get the damage number from the pool. AK
+        DamageNumber newDamage = GetFromPool(); //Get the 伤害数字 from the pool。
 
-        newDamage.Setup(rounded); // Setup the damage number. AK
-        newDamage.gameObject.SetActive(true); // Set the damage number to active. AK
+        newDamage.Setup(rounded); //Setup the 伤害数字。
+        newDamage.gameObject.SetActive(true); //设置伤害数字 to 激活。
 
-        newDamage.transform.position = location; // Set the position of the damage number. AK
+        newDamage.transform.position = location; //设置位置 of the 伤害数字。
     }
 
-    public DamageNumber GetFromPool() // Function to get a damage number from the pool. AK
+    public DamageNumber GetFromPool() //获取a 伤害数字 from the pool。
     {
-        DamageNumber numberToOutput = null; // The damage number to output. AK
+        DamageNumber numberToOutput = null; //The 伤害数字 to output。
 
-        if(numberPool.Count == 0) // If the pool is empty. AK
+        if(numberPool.Count == 0) //如果pool is empty。
         {
-            numberToOutput = Instantiate(numberToSpawn, numberCanvas); // Instantiate a new damage number. AK
+            numberToOutput = Instantiate(numberToSpawn, numberCanvas); //Instantiate a new 伤害数字。
         }
-        else // If the pool is not empty. AK
+        else //如果pool is not empty。
         {
-            numberToOutput = numberPool[0]; // Set the damage number to the first number in the pool. AK
-            numberPool.RemoveAt(0); // Remove the first number from the pool. AK
+            numberToOutput = numberPool[0]; //设置伤害数字 to the first number in the pool。
+            numberPool.RemoveAt(0); //Remove the first number from the pool。
         }
 
-        return numberToOutput; // Return the damage number. AK
+        return numberToOutput; //Return the 伤害数字。
     }
 
-    public void PlaceInPool(DamageNumber numberToPlace) // Function to place a damage number in the pool. AK
+    public void PlaceInPool(DamageNumber numberToPlace) //Place a 伤害数字 in the pool。
     {
-        numberToPlace.gameObject.SetActive(false); // Set the damage number to inactive. AK
-        numberPool.Add(numberToPlace); // Add the damage number to the pool. AK
+        numberToPlace.gameObject.SetActive(false); //设置伤害数字 to 禁用。
+        numberPool.Add(numberToPlace); //将伤害数字 to the pool。
     }
 }

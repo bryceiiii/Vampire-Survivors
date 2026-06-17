@@ -26,7 +26,7 @@ public class CloseAttackWeapon : Weapon
         if (attackCounter <= 0) //如果attack 计数器 is less than or equal to 0。
         {
             attackCounter = stats[weaponLevel].timeBetweenAttacks; //重置 the attack 计数器。
-            direction =  Input.GetAxisRaw("Horizontal"); //Get the direction。
+            direction = PlayerController.instance.lastMoveDirection.x; //从玩家控制器读取最后移动方向。
             if(direction != 0) //如果horizontal axis is not 0。
             {
                 if (direction > 0) //如果horizontal axis is greater than 0。

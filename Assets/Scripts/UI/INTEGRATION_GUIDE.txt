@@ -1,0 +1,118 @@
+# 🎨 角色选择系统 - Unity集成指南
+
+## 📁 新增脚本清单
+
+| 脚本 | 路径 | 用途 |
+|------|------|------|
+| CharacterData.cs | Assets/Scripts/UI/ | ScriptableObject - 角色数据定义 |
+| GameDataManager.cs | Assets/Scripts/UI/ | 跨场景持久化管理(金币/解锁状态) |
+| CharacterSelectManager.cs | Assets/Scripts/UI/ | 角色选择主界面控制器 |
+| CharacterCardUI.cs | Assets/Scripts/UI/ | 角色卡片UI组件 |
+| ShopItemUI.cs | Assets/Scripts/UI/ | 商店物品UI组件 |
+| DragHandler.cs | Assets/Scripts/UI/ | 拖拽/滑动处理器 |
+| CharacterSelectSceneSetup.cs | Assets/Scripts/UI/ | 游戏场景初始化(应用角色属性) |
+| CoinPersistenceBridge.cs | Assets/Scripts/UI/ | 金币跨场景持久化桥接 |
+| CharacterDataInitializer.cs | Assets/Scripts/UI/ | 编辑器工具(一键创建角色数据) |
+
+## 🔧 步骤1: 创建角色数据资产
+
+1. **在Unity菜单栏**: Tools → Create Default Character Data
+2. 这会自动创建 `Assets/ScriptableObjects/Characters/` 下6个角色:
+   - 橘猫 (默认拥有) / 黑猫 (500💰) / 柴犬 (1000💰) / 狐狸 (1500💰) / 熊猫 (2000💰) / 老虎 (3000💰)
+
+或手动创建: Assets右键 → Create → Character Data
+
+## 🔧 步骤2: 设置 GameDataManager
+
+1. 在 `Main Menu` 场景中创建空 GameObject → 命名为 "GameDataManager"
+2. 添加 GameDataManager 脚本
+3. 将 6 个 CharacterData 资产拖入 `All Characters` 列表
+
+## 🔧 步骤3: 创建角色选择场景
+
+1. 新建场景: File → New Scene → 命名为 "CharacterSelect"
+2. 添加 Canvas (Render Mode: Screen Space - Overlay)
+3. Canvas下创建以下层级:
+
+```
+Canvas/
+├── Background (Image - 深绿色背景)
+├── TitleText (TMP_Text - "选择角色")
+├── HintText (TMP_Text - "← 左右滑动选择 →")
+├── CardArea/
+│   └── CardsContainer (RectTransform, 挂 DragHandler)
+│       └── [动态生成的卡片]
+├── ArrowLeft (Button - ◀)
+├── ArrowRight (Button - ▶)
+├── DotsContainer/
+│   └── [动态生成的指示点]
+├── InfoPanel/
+│   ├── NameText (TMP_Text)
+│   ├── HPText (TMP_Text)
+│   └── ATKText (TMP_Text)
+├── CoinPanel/
+│   └── CoinText (TMP_Text)
+├── StartButton (Button - "开始游戏")
+├── ShopButton (Button - "商店")
+└── ShopPanel/ (默认隐藏)
+    ├── CloseButton (Button)
+    ├── ShopCoinText (TMP_Text)
+    └── ShopGridContainer/
+        └── [动态生成的商店项]
+```
+
+## 🔧 步骤4: 配置 CharacterSelectManager
+
+在 Canvas 上挂 CharacterSelectManager，拖入对应引用:
+- Cards Container → CardsContainer
+- Character Card Prefab → 角色卡片预制体
+- Dots Container → DotsContainer
+- Dot Prefab → 指示点预制体
+- 各种 TMP_Text 和 Button 引用
+- Shop Panel → ShopPanel
+- Shop Grid Container → ShopGridContainer
+- Shop Item Prefab → 商店物品预制体
+
+## 🔧 步骤5: 创建预制体
+
+### 角色卡片预制体 (CharacterCard)
+- 挂 CharacterCardUI 脚本
+- 包含: Image(角色图), Image(锁定遮罩), GameObject(锁定覆盖层), 3个TMP_Text
+
+### 商店物品预制体 (ShopItem)
+- 挂 ShopItemUI 脚本
+- 包含: Image, 2个TMP_Text, Button, 2个GameObject(已拥有/价格)
+
+### 指示点预制体 (Dot)
+- 一个简单的圆形Image
+
+## 🔧 步骤6: 修改Main游戏场景
+
+1. 打开 Main 场景
+2. 创建空GameObject → "CharacterSetup" → 挂 CharacterSelectSceneSetup
+3. 创建空GameObject → "CoinBridge" → 挂 CoinPersistenceBridge
+4. 检查 UIController 上 mainMenuName 是否指向 "CharacterSelect" 或 "Main Menu"
+
+## 🔧 步骤7: 构建发布设置
+
+File → Build Settings:
+1. 将 "Main Menu" 场景加入 (Scene 0)
+2. 将 "CharacterSelect" 场景加入  (Scene 1)  
+3. 将 "Main" 场景加入 (Scene 2)
+
+## 🎮 运行流程
+
+```
+主菜单 → [开始游戏] → 角色选择 → [开始游戏] → 游戏场景
+                              ↓
+                          [商店] → 购买角色→ [返回]
+                              ↓
+                          [← → 滑动选择角色]
+```
+
+## ⚠️ 注意事项
+
+1. 如果已有项目使用 PlayerPrefs，建议修改 GameDataManager 中的 Key 名
+2. CharacterData 中的 Sprite 暂时留空，等有角色美术资源再填入
+3. 锁定角色在卡片上显示黑色遮罩+价格+锁图标
+4. 金币初始值 1000，可通过 GameDataManager.ResetData() 重置

@@ -1,15 +1,16 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 /// <summary>
-/// 虚拟摇杆 — 手机端触控移动控制。
-/// 将 JoystickBase 预制体放到 UI Canvas 下，底座子对象命名为 "JoystickBase"，手柄子对象命名为 "JoystickHandle"。
+/// 浮动虚拟摇杆 — 手指触摸屏幕时在触摸位置出现，松手隐藏。
+/// 挂在 UI Canvas 下的全屏透明面板上。
 /// </summary>
 public class VirtualJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
     public static VirtualJoystick instance;
 
-    [Header("引用（从预制体子对象查找）")]
+    [Header("引用")]
     [SerializeField] private RectTransform baseRect;
     [SerializeField] private RectTransform handleRect;
 
@@ -18,14 +19,22 @@ public class VirtualJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler,
     public Vector2 Direction => _direction;
     public bool IsActive { get; private set; }
 
+    private RectTransform myRect;
     private float radius;
     private int activeTouchId = -1;
 
     void Awake()
     {
         instance = this;
+        myRect = GetComponent<RectTransform>();
 
-        // 如果未手动拖入引用，从子对象按名称查找
+        // 确保面板铺满 Canvas 以接收全屏触摸
+        myRect.anchorMin = Vector2.zero;
+        myRect.anchorMax = Vector2.one;
+        myRect.offsetMin = Vector2.zero;
+        myRect.offsetMax = Vector2.zero;
+
+        // 自动查找子对象
         if (baseRect == null)
         {
             Transform t = transform.Find("JoystickBase");
@@ -45,6 +54,8 @@ public class VirtualJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler,
         {
             Debug.LogError("VirtualJoystick: 未找到底座或手柄 RectTransform！");
         }
+
+        HideJoystick();
     }
 
     void OnDestroy()
@@ -74,25 +85,22 @@ public class VirtualJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler,
 
     public void OnPointerDown(PointerEventData eventData)
     {
+        // 将触摸屏幕坐标转换为面板内本地坐标，底座移到该位置
+        Vector2 localPos;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            myRect, eventData.position, eventData.pressEventCamera, out localPos);
+
+        baseRect.anchoredPosition = localPos;
+        handleRect.anchoredPosition = Vector2.zero;
+        baseRect.gameObject.SetActive(true);
+
         IsActive = true;
         activeTouchId = eventData.pointerId;
-        UpdateHandlePosition(eventData);
     }
 
     public void OnDrag(PointerEventData eventData)
     {
         if (!IsActive) return;
-        UpdateHandlePosition(eventData);
-    }
-
-    public void OnPointerUp(PointerEventData eventData)
-    {
-        ResetJoystick();
-    }
-
-    private void UpdateHandlePosition(PointerEventData eventData)
-    {
-        if (baseRect == null || handleRect == null) return;
 
         Vector2 localPos;
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
@@ -101,7 +109,12 @@ public class VirtualJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler,
         localPos = Vector2.ClampMagnitude(localPos, radius);
         handleRect.anchoredPosition = localPos;
 
-        _direction = localPos / radius;
+        _direction = radius > 0.001f ? localPos / radius : Vector2.zero;
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        ResetJoystick();
     }
 
     private void ResetJoystick()
@@ -109,10 +122,12 @@ public class VirtualJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler,
         IsActive = false;
         activeTouchId = -1;
         _direction = Vector2.zero;
-        if (handleRect != null)
-        {
-            handleRect.anchoredPosition = Vector2.zero;
-        }
+        HideJoystick();
+    }
+
+    private void HideJoystick()
+    {
+        if (baseRect != null) baseRect.gameObject.SetActive(false);
     }
 
     public static Vector2 GetMoveInput()

@@ -21,30 +21,42 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
-        if(assignedWeapons.Count == 0) //如果已分配武器 数量 is 0。
-        {        
-            AddWeapon(Random.Range(0, unassignedWeapons.Count)); //Add a 随机 武器。
-
-        }
         moveSpeed = PlayerStatController.instance.moveSpeed[0].value; //设置移动速度 to the 玩家 stat controller 移动速度。
         pickupRange = PlayerStatController.instance.pickupRange[0].value; //设置拾取范围 to the 玩家 stat controller 拾取范围。
         maxWeapons = Mathf.RoundToInt(PlayerStatController.instance.maxWeapons[0].value); //设置最大武器数 to the 玩家 stat controller 最大武器数。
+
+        if(assignedWeapons.Count == 0) //如果已分配武器 数量 is 0。
+        {        
+            // 初始武器选择：弹出面板让玩家选择，而非随机分配
+            UIController.instance.ShowInitialWeaponSelect();
+        }
     }
+
+    [HideInInspector] public Vector3 lastMoveDirection; // 上一帧的移动方向（供近战武器等读取）
 
     void Update()
     {
         Vector3 moveInput = new Vector3(0f, 0f, 0f); //Create a new vector to store the input。
-        moveInput.x = Input.GetAxisRaw("Horizontal"); //Get the horizontal input。
-        moveInput.y = Input.GetAxisRaw("Vertical"); //Get the vertical input。
 
-        //Debug.Log(moveInput);。
-
-        moveInput.Normalize(); //Normalize the vector so that the 玩家 moves at the same 速度 in all directions。
+        // 优先使用虚拟摇杆（手机端），否则回退到键盘输入
+        Vector2 joystickInput = VirtualJoystick.GetMoveInput();
+        if (joystickInput != Vector2.zero)
+        {
+            moveInput.x = joystickInput.x;
+            moveInput.y = joystickInput.y;
+        }
+        else
+        {
+            moveInput.x = Input.GetAxisRaw("Horizontal"); //Get the horizontal input。
+            moveInput.y = Input.GetAxisRaw("Vertical"); //Get the vertical input。
+            moveInput.Normalize(); //Normalize keyboard input（joystick already normalized）。
+        }
 
         transform.position += moveInput * moveSpeed * Time.deltaTime; //Move the 玩家 in the direction of the input。
 
         if(moveInput != Vector3.zero) //如果玩家 is moving。
         {
+            lastMoveDirection = moveInput;
             anim.SetBool("isMoving", true); //设置isMoving parameter in the animator to true。
         }
         else //如果玩家 is not moving。

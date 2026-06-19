@@ -61,6 +61,28 @@ public class UIController : MonoBehaviour
         Time.timeScale = 1f; //设置timescale to 1。
     }
 
+    public void ShowInitialWeaponSelect() //显示初始武器选择面板。
+    {
+        levelUpPanel.SetActive(true); //激活升级面板。
+        Time.timeScale = 0f; //暂停游戏。
+
+        List<Weapon> availableWeapons = new List<Weapon>();
+        availableWeapons.AddRange(PlayerController.instance.unassignedWeapons); //获取所有未分配武器。
+
+        for (int i = 0; i < levelUpButtons.Length; i++) //遍历所有升级按钮。
+        {
+            if (i < availableWeapons.Count) //如果还有可用武器。
+            {
+                levelUpButtons[i].UpdateButtonDisplay(availableWeapons[i]); //显示武器。
+                levelUpButtons[i].gameObject.SetActive(true); //激活按钮。
+            }
+            else //如果没有更多武器。
+            {
+                levelUpButtons[i].gameObject.SetActive(false); //隐藏按钮。
+            }
+        }
+    }
+
     public void UpdateCoins() //更新 the 金币。
     {
         coinText.text = "金币：" + CoinController.instance.currentCoins; //设置金币文本 to the 当前 金币。

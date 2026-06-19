@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>角色选择 - 预览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 手机屏幕模拟 */
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: linear-gradient(180deg, #2d5016 0%, #1a3009 100%);
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.6);
+            border: 8px solid #2c2c2c;
+        }
+
+        /* 草地纹理背景 */
+        .grass-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+            background-color: #3d6b1a;
+        }
+
+        .grass-bg::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.05) 0%, transparent 70%);
+        }
+
+        /* 顶部状态栏 */
+        .top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, transparent 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            z-index: 100;
+        }
+
+        .stat-item {
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .coin-icon {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(145deg, #ffd700, #ffaa00);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* 标题 */
+        .title {
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 28px;
+            font-weight: bold;
+            text-shadow: 
+                3px 3px 0 #2d5016,
+                -1px -1px 0 #2d5016,
+                4px 4px 8px rgba(0,0,0,0.5);
+            z-index: 10;
+            letter-spacing: 4px;
+        }
+
+        /* 角色选择区域 */
+        .character-area {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 滑动容器 */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 角色卡片 */
+        .character-card {
+            position: absolute;
+            width: 180px;
+            height: 240px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .character-card.center {
+            transform: scale(1.1);
+            z-index: 10;
+            border-color: rgba(255,215,0,0.6);
+            box-shadow: 0 0 30px rgba(255,215,0,0.3);
+        }
+
+        .character-card.left {
+            transform: translateX(-140px) scale(0.85);
+            opacity: 0.6;
+            z-index: 5;
+        }
+
+        .character-card.right {
+            transform: translateX(140px) scale(0.85);
+            opacity: 0.6;
+            z-index: 5;
+        }
+
+        .character-card.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* 角色图片容器 */
+        .character-img-wrapper {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .character-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        /* 锁定遮罩 */
+        .locked-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .lock-icon {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .unlock-price {
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .locked-grayscale {
+            filter: grayscale(100%) brightness(0.3);
+        }
+
+        /* 角色名 */
+        .character-name {
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 5px;
+        }
+
+        /* 角色属性 */
+        .character-stats {
+            display: flex;
+            gap: 10px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .stat {
+            background: rgba(0,0,0,0.3);
+            padding: 3px 8px;
+            border-radius: 10px;
+        }
+
+        /* 选择指示器 */
+        .selector-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #ffd700;
+            width: 25px;
+            border-radius: 5px;
+        }
+
+        /* 左右箭头 */
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 20;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .arrow:hover {
+            background: rgba(0,0,0,0.6);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .arrow-left {
+            left: 10px;
+        }
+
+        .arrow-right {
+            right: 10px;
+        }
+
+        /* 底部按钮区 */
+        .bottom-buttons {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            padding: 0 30px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        .btn-start {
+            background: linear-gradient(145deg, #ffd700, #ffaa00);
+            color: #5c4000;
+            box-shadow: 
+                0 6px 0 #cc8800,
+                0 8px 20px rgba(255,170,0,0.4);
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 8px 0 #cc8800,
+                0 12px 25px rgba(255,170,0,0.5);
+        }
+
+        .btn-start:active {
+            transform: translateY(4px);
+            box-shadow: 
+                0 2px 0 #cc8800,
+                0 4px 10px rgba(255,170,0,0.4);
+        }
+
+        .btn-shop {
+            background: linear-gradient(145deg, #4a90d9, #2e5a8c);
+            color: #fff;
+            box-shadow: 
+                0 6px 0 #1a3a5c,
+                0 8px 20px rgba(46,90,140,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-shop:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 8px 0 #1a3a5c,
+                0 12px 25px rgba(46,90,140,0.5);
+        }
+
+        .btn-shop:active {
+            transform: translateY(4px);
+            box-shadow: 
+                0 2px 0 #1a3a5c,
+                0 4px 10px rgba(46,90,140,0.4);
+        }
+
+        /* 商店弹窗 */
+        .shop-modal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            flex-direction: column;
+            z-index: 200;
+            padding: 20px;
+        }
+
+        .shop-modal.show {
+            display: flex;
+        }
+
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .shop-title {
+            color: #ffd700;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .close-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255,100,100,0.5);
+            border-color: #ff6464;
+        }
+
+        .coin-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffd700;
+            font-size: 18px;
+            font-weight: bold;
+            background: rgba(255,215,0,0.15);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            overflow-y: auto;
+            padding-bottom: 20px;
+        }
+
+        .shop-item {
+            background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            border: 2px solid rgba(255,255,255,0.15);
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .shop-item:hover {
+            border-color: rgba(255,215,0,0.5);
+            transform: translateY(-3px);
+        }
+
+        .shop-item.owned {
+            border-color: #4ade80;
+            background: linear-gradient(180deg, rgba(74,222,128,0.15) 0%, rgba(74,222,128,0.05) 100%);
+        }
+
+        .shop-item-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .shop-item-name {
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .shop-item-price {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #ffd700;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .shop-item.owned .shop-item-price {
+            color: #4ade80;
+        }
+
+        /* 游戏画面（开始游戏后显示） */
+        .game-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #3d6b1a;
+            display: none;
+            z-index: 50;
+        }
+
+        .game-screen.show {
+            display: block;
+        }
+
+        .game-ui {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            color: #fff;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .player-in-game {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+        }
+
+        .back-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 30px;
+            background: rgba(0,0,0,0.5);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,100,100,0.5);
+            border-color: #ff6464;
+        }
+
+        /* 提示文字 */
+        .hint {
+            position: absolute;
+            top: 130px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.6);
+            font-size: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="grass-bg"></div>
+        
+        <!-- 主界面 -->
+        <div id="mainMenu">
+            <!-- 顶部状态栏 -->
+            <div class="top-bar">
+                <div class="stat-item">
+                    <span>🪙</span>
+                    <span id="coinCount">1000</span>
+                </div>
+            </div>
+
+            <!-- 标题 -->
+            <div class="title">选择角色</div>
+            <div class="hint">← 左右滑动选择 →</div>
+
+            <!-- 角色选择区 -->
+            <div class="character-area">
+                <div class="arrow arrow-left" onclick="prevCharacter()">◀</div>
+                <div class="arrow arrow-right" onclick="nextCharacter()">▶</div>
+                
+                <div class="slider-container" id="sliderContainer">
+                    <!-- 角色卡片将由JS动态生成 -->
+                </div>
+
+                <div class="selector-dots" id="selectorDots">
+                    <!-- 指示点由JS动态生成 -->
+                </div>
+            </div>
+
+            <!-- 底部按钮 -->
+            <div class="bottom-buttons">
+                <button class="btn btn-start" onclick="startGame()">开始游戏</button>
+                <button class="btn btn-shop" onclick="openShop()">🛒 商店</button>
+            </div>
+        </div>
+
+        <!-- 商店弹窗 -->
+        <div class="shop-modal" id="shopModal">
+            <div class="shop-header">
+                <div class="shop-title">🛒 角色商店</div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="coin-display">
+                        <span>🪙</span>
+                        <span id="shopCoinCount">1000</span>
+                    </div>
+                    <button class="close-btn" onclick="closeShop()">×</button>
+                </div>
+            </div>
+            <div class="shop-grid" id="shopGrid">
+                <!-- 商品由JS动态生成 -->
+            </div>
+        </div>
+
+        <!-- 游戏画面 -->
+        <div class="game-screen" id="gameScreen">
+            <div class="game-ui">
+                <div class="stat-item">时间: <span id="gameTime">0:00</span></div>
+                <div class="stat-item">等级: <span id="gameLevel">1</span></div>
+                <div class="stat-item">🪙 <span id="gameCoins">0</span></div>
+            </div>
+            <div class="player-in-game" id="gamePlayer">🐱</div>
+            <button class="back-btn" onclick="backToMenu()">返回主菜单</button>
+        </div>
+    </div>
+
+    <script>
+        // 角色数据
+        const characters = [
+            { id: 0, name: '橘猫', emoji: '🐱', hp: 100, atk: 10, price: 0, owned: true },
+            { id: 1, name: '黑猫', emoji: '🐈‍⬛', hp: 120, atk: 12, price: 500, owned: false },
+            { id: 2, name: '柴犬', emoji: '🐕', hp: 150, atk: 15, price: 1000, owned: false },
+            { id: 3, name: '狐狸', emoji: '🦊', hp: 130, atk: 18, price: 1500, owned: false },
+            { id: 4, name: '熊猫', emoji: '🐼', hp: 200, atk: 20, price: 2000, owned: false },
+            { id: 5, name: '老虎', emoji: '🐅', hp: 180, atk: 25, price: 3000, owned: false },
+        ];
+
+        let currentIndex = 0;
+        let coins = 1000;
+
+        // 初始化
+        function init() {
+            renderCharacters();
+            renderDots();
+            renderShop();
+            updateCoinDisplay();
+        }
+
+        // 渲染角色卡片
+        function renderCharacters() {
+            const container = document.getElementById('sliderContainer');
+            container.innerHTML = '';
+
+            characters.forEach((char, index) => {
+                const card = document.createElement('div');
+                card.className = 'character-card';
+                
+                // 确定位置
+                if (index === currentIndex) {
+                    card.classList.add('center');
+                } else if (index === currentIndex - 1) {
+                    card.classList.add('left');
+                } else if (index === currentIndex + 1) {
+                    card.classList.add('right');
+                } else {
+                    card.classList.add('hidden');
+                }
+
+                const isLocked = !char.owned;
+                
+                card.innerHTML = `
+                    <div class="character-img-wrapper">
+                        <div class="character-img ${isLocked ? 'locked-grayscale' : ''}" style="font-size: 80px; display: flex; align-items: center; justify-content: center;">
+                            ${char.emoji}
+                        </div>
+                        ${isLocked ? `
+                            <div class="locked-overlay">
+                                <div class="lock-icon">🔒</div>
+                                <div class="unlock-price">
+                                    <span>🪙</span>
+                                    <span>${char.price}</span>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="character-name">${char.name}</div>
+                    <div class="character-stats">
+                        <span class="stat">❤️ ${char.hp}</span>
+                        <span class="stat">⚔️ ${char.atk}</span>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // 渲染指示点
+        function renderDots() {
+            const container = document.getElementById('selectorDots');
+            container.innerHTML = '';
+
+            characters.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.className = 'dot' + (index === currentIndex ? ' active' : '');
+                container.appendChild(dot);
+            });
+        }
+
+        // 渲染商店
+        function renderShop() {
+            const grid = document.getElementById('shopGrid');
+            grid.innerHTML = '';
+
+            characters.forEach(char => {
+                const item = document.createElement('div');
+                item.className = 'shop-item' + (char.owned ? ' owned' : '');
+                item.onclick = () => buyCharacter(char.id);
+                
+                item.innerHTML = `
+                    <div class="shop-item-img">${char.emoji}</div>
+                    <div class="shop-item-name">${char.name}</div>
+                    <div class="shop-item-price">
+                        ${char.owned ? '✓ 已拥有' : `<span>🪙</span><span>${char.price}</span>`}
+                    </div>
+                `;
+                
+                grid.appendChild(item);
+            });
+        }
+
+        // 上一个角色
+        function prevCharacter() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCharacters();
+                renderDots();
+            }
+        }
+
+        // 下一个角色
+        function nextCharacter() {
+            if (currentIndex < characters.length - 1) {
+                currentIndex++;
+                renderCharacters();
+                renderDots();
+            }
+        }
+
+        // 更新金币显示
+        function updateCoinDisplay() {
+            document.getElementById('coinCount').textContent = coins;
+            document.getElementById('shopCoinCount').textContent = coins;
+        }
+
+        // 打开商店
+        function openShop() {
+            document.getElementById('shopModal').classList.add('show');
+        }
+
+        // 关闭商店
+        function closeShop() {
+            document.getElementById('shopModal').classList.remove('show');
+            renderCharacters(); // 刷新角色显示
+        }
+
+        // 购买角色
+        function buyCharacter(id) {
+            const char = characters[id];
+            if (char.owned) {
+                // 切换到该角色
+                currentIndex = id;
+                renderCharacters();
+                renderDots();
+                closeShop();
+                return;
+            }
+            
+            if (coins >= char.price) {
+                coins -= char.price;
+                char.owned = true;
+                updateCoinDisplay();
+                renderShop();
+                renderCharacters();
+                
+                // 购买成功提示
+                setTimeout(() => {
+                    alert(`成功解锁 ${char.name}！`);
+                }, 100);
+            } else {
+                alert('金币不足！');
+            }
+        }
+
+        // 开始游戏
+        function startGame() {
+            const char = characters[currentIndex];
+            if (!char.owned) {
+                alert('该角色未解锁，请先购买！');
+                return;
+            }
+            
+            document.getElementById('gamePlayer').textContent = char.emoji;
+            document.getElementById('mainMenu').style.display = 'none';
+            document.getElementById('gameScreen').classList.add('show');
+            
+            // 模拟游戏计时
+            let time = 0;
+            window.gameTimer = setInterval(() => {
+                time++;
+                const mins = Math.floor(time / 60);
+                const secs = time % 60;
+                document.getElementById('gameTime').textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // 返回主菜单
+        function backToMenu() {
+            clearInterval(window.gameTimer);
+            document.getElementById('gameScreen').classList.remove('show');
+            document.getElementById('mainMenu').style.display = 'block';
+        }
+
+        // 触摸滑动支持
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) {
+                    nextCharacter();
+                } else {
+                    prevCharacter();
+                }
+            }
+        }
+
+        // 键盘支持
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowLeft') prevCharacter();
+            if (e.key === 'ArrowRight') nextCharacter();
+            if (e.key === 'Enter') startGame();
+        });
+
+        // 启动
+        init();
+    </script>
+</body>
+</html>

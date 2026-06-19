@@ -6,7 +6,7 @@ using UnityEngine;
 public class CloseAttackWeapon : Weapon
 {
     public EnemyDamager damager; //The 敌人 damager。
-    private float attackCounter, direction; //The 计数器 for the attack and the direction。
+    protected float attackCounter, direction;
     
     //Start 在第一帧更新前调用。
     void Start()
@@ -26,7 +26,7 @@ public class CloseAttackWeapon : Weapon
         if (attackCounter <= 0) //如果attack 计数器 is less than or equal to 0。
         {
             attackCounter = stats[weaponLevel].timeBetweenAttacks; //重置 the attack 计数器。
-            direction =  Input.GetAxisRaw("Horizontal"); //Get the direction。
+            direction = PlayerController.instance.lastMoveDirection.x; //从玩家控制器读取最后移动方向。
             if(direction != 0) //如果horizontal axis is not 0。
             {
                 if (direction > 0) //如果horizontal axis is greater than 0。
@@ -48,7 +48,7 @@ public class CloseAttackWeapon : Weapon
 
         }
     }
-    void SetStats() //设置 the stats of the 武器。
+    protected virtual void SetStats() //设置 the stats of the 武器。
     {
         damager.damageAmount = stats[weaponLevel].damage; //设置伤害量 of the damager to the 伤害 of the 武器。
         damager.lifeTime = stats[weaponLevel].duration; //设置生命周期 of the damager to the 持续时间 of the 武器。

@@ -1191156,6 +1191156,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: JoystickBase
       objectReference: {fileID: 0}
+    - target: {fileID: 2265292647572002965, guid: 4e5e9b74afbf4784e900083cb0ac9683, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4285298152298361233, guid: 4e5e9b74afbf4784e900083cb0ac9683, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1200514,7 +1200518,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2349303115203563880, guid: 23c2b16b0b672b14ca0f1362be2f3d6f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6865534573501524928, guid: 23c2b16b0b672b14ca0f1362be2f3d6f, type: 3}
       propertyPath: baseRect

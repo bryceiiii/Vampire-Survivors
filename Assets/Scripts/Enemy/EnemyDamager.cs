@@ -14,6 +14,7 @@ public class EnemyDamager : MonoBehaviour
     private float damageCounter; //The 计数器 for the 伤害。
     private List<EnemyController> enemiesInRange = new List<EnemyController>(); //enemies in 范围。
     public bool destroyOnImpact; //Should the 敌人 be 销毁 on impact。
+    public int pierceCount; //穿透计数，>0 时不立即销毁，碰撞后递减
     void Start()
     {
         //销毁(gameObject, lifeTime); // 销毁 the 敌人 after the lifetime。
@@ -74,7 +75,14 @@ public class EnemyDamager : MonoBehaviour
                 collision.GetComponent<EnemyController>().TakeDamage(damageAmount, shouldKnockBack); //Take 伤害。
                 if(destroyOnImpact) //如果敌人 should be 销毁 on impact。
                 {
-                    Destroy(gameObject); //销毁the 敌人。
+                    if (pierceCount > 0)
+                    {
+                        pierceCount--;
+                    }
+                    else
+                    {
+                        Destroy(gameObject); //销毁the 敌人。
+                    }
                 }
             }
         }

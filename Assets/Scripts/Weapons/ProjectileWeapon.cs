@@ -7,7 +7,7 @@ public class ProjectileWeapon : Weapon
     public EnemyDamager damager; //The 敌人 damager。
 
     public Projectile projectile; //The projectile。
-    private float shotCounter; //The 计数器 for the shot。
+    protected float shotCounter; //The 计数器 for the shot。
     public float weaponRange; //The 范围 of the 武器。
     public LayerMask whatIsEnemy; //The layer mask for the 敌人。
     //Start 在第一帧更新前调用。
@@ -44,7 +44,7 @@ public class ProjectileWeapon : Weapon
             }
          }
     }
-    void SetStats() //设置 the stats of the 武器。
+    protected virtual void SetStats() //设置 the stats of the 武器。
     {
         damager.damageAmount = stats[weaponLevel].damage; //设置伤害量 of the damager to the 伤害 of the 武器。
         damager.lifeTime = stats[weaponLevel].duration; //设置生命周期 of the damager to the 持续时间 of the 武器。

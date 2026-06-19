@@ -6,7 +6,7 @@ using UnityEngine;
 public class CloseAttackWeapon : Weapon
 {
     public EnemyDamager damager; //The 敌人 damager。
-    private float attackCounter, direction; //The 计数器 for the attack and the direction。
+    protected float attackCounter, direction;
     
     //Start 在第一帧更新前调用。
     void Start()
@@ -48,7 +48,7 @@ public class CloseAttackWeapon : Weapon
 
         }
     }
-    void SetStats() //设置 the stats of the 武器。
+    protected virtual void SetStats() //设置 the stats of the 武器。
     {
         damager.damageAmount = stats[weaponLevel].damage; //设置伤害量 of the damager to the 伤害 of the 武器。
         damager.lifeTime = stats[weaponLevel].duration; //设置生命周期 of the damager to the 持续时间 of the 武器。

@@ -7,55 +7,64 @@ using UnityEngine;
 
 public class LevelUpSellectionButton : MonoBehaviour
 {
-    
+    public TMP_Text upgradeDescText, nameLevelText;
+    public Image weaponIcon;
 
-    public TMP_Text upgradeDescText, nameLevelText; //The 升级描述文本 and the 名称等级文本。
+    private Weapon assignedWeapon;
+    private WeaponDataSO assignedWeaponData;
 
-    public Image weaponIcon; //The 武器图标。
-    private Weapon assignedWeapon; //The 已分配 武器。
-    public void UpdateButtonDisplay(Weapon theWeapon) //更新 the 按钮显示。
+    /// <summary>显示已有武器的升级信息</summary>
+    public void UpdateButtonDisplay(Weapon theWeapon)
     {
-        if(theWeapon.gameObject.activeSelf == true) //如果武器 游戏 object is not 激活。
-        {
-            upgradeDescText.text = theWeapon.stats[theWeapon.weaponLevel].upgradeText; //设置升级描述文本 to the 武器 upgrade 文本。
-            weaponIcon.sprite = theWeapon.icon; //设置武器图标 to the 武器图标。
-            nameLevelText.text = theWeapon.name + " - 等级 " + theWeapon.weaponLevel; //设置名称等级文本 to the 武器 name and 等级。
+        if (theWeapon == null) return;
 
+        if (theWeapon.gameObject.activeSelf == true)
+        {
+            upgradeDescText.text = theWeapon.stats[theWeapon.weaponLevel].upgradeText;
+            weaponIcon.sprite = theWeapon.icon;
+            nameLevelText.text = theWeapon.name + " - Lv " + theWeapon.weaponLevel;
         }
         else
         {
-            upgradeDescText.text= "解锁 " + theWeapon.name; //设置升级描述文本 to unlock the 武器 name。
-            weaponIcon.sprite = theWeapon.icon; //设置武器图标 to the 武器图标。
-            nameLevelText.text= theWeapon.name; //设置名称等级文本 to the 武器 name and locked。
+            upgradeDescText.text = "Unlock " + theWeapon.name;
+            weaponIcon.sprite = theWeapon.icon;
+            nameLevelText.text = theWeapon.name;
         }
-        assignedWeapon = theWeapon; //设置已分配 武器 to the 武器。
+        assignedWeapon = theWeapon;
+        assignedWeaponData = null;
     }
-    public void SelectUpgrade() //Select the upgrade。
+
+    /// <summary>显示新武器的选择信息（初始选择 / 从卡池选新武器）</summary>
+    public void UpdateButtonDisplay(WeaponDataSO data)
     {
-        if(assignedWeapon != null) //如果已分配 武器 is not null。
+        if (data == null) return;
+
+        weaponIcon.sprite = data.icon;
+        nameLevelText.text = data.weaponName;
+        upgradeDescText.text = data.description;
+        assignedWeaponData = data;
+        assignedWeapon = null;
+    }
+
+    public void SelectUpgrade()
+    {
+        if (assignedWeapon != null)
         {
-            if(assignedWeapon.gameObject.activeSelf == true) //如果已分配 武器 游戏 object is 激活。
+            if (assignedWeapon.gameObject.activeSelf == true)
             {
-                assignedWeapon.LevelUp(); //等级 up the 武器。
+                assignedWeapon.LevelUp();
             }
             else
             {
-              PlayerController.instance.AddWeapon(assignedWeapon);
+                PlayerController.instance.AddWeaponInstance(assignedWeapon);
             }
-            UIController.instance.levelUpPanel.SetActive(false); //设置升级面板 to false。
-            Time.timeScale = 1f; //设置timescale to 1。
         }
-    }
-    //Start 在第一帧更新前调用。
-    void Start()
-    {
-        
-    }
+        else if (assignedWeaponData != null)
+        {
+            PlayerController.instance.AddWeapon(assignedWeaponData);
+        }
 
-    //Update 每帧调用一次。
-    void Update()
-    {
-        
+        UIController.instance.levelUpPanel.SetActive(false);
+        Time.timeScale = 1f;
     }
-   
 }

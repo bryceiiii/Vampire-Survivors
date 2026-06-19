@@ -66,8 +66,9 @@ public class UIController : MonoBehaviour
         levelUpPanel.SetActive(true); //激活升级面板。
         Time.timeScale = 0f; //暂停游戏。
 
-        List<Weapon> availableWeapons = new List<Weapon>();
-        availableWeapons.AddRange(PlayerController.instance.unassignedWeapons); //获取所有未分配武器。
+        List<WeaponDataSO> availableWeapons = new List<WeaponDataSO>();
+        availableWeapons.AddRange(PlayerController.instance.weaponPool); //从武器卡池获取。
+        availableWeapons.RemoveAll(w => w == null); //过滤空引用
 
         for (int i = 0; i < levelUpButtons.Length; i++) //遍历所有升级按钮。
         {

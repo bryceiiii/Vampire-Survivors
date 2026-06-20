@@ -578,6 +578,7 @@ MonoBehaviour:
   damageOverTime: 0
   timeBetweenDamage: 0
   destroyOnImpact: 0
+  pierceCount: 0
 --- !u!58 &31108944
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -897,6 +898,7 @@ MonoBehaviour:
   damageOverTime: 0
   timeBetweenDamage: 0
   destroyOnImpact: 0
+  pierceCount: 0
 --- !u!58 &117065961
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1105,7 +1107,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -24.411072}
+  m_AnchoredPosition: {x: 0, y: -24.411133}
   m_SizeDelta: {x: 0, y: 488.8262}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &161525920
@@ -6119,6 +6121,7 @@ MonoBehaviour:
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: -196789849, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
+  weaponData: {fileID: 0}
   rotateSpeed: 180
   holder: {fileID: 1770533161}
   fireballToSpawn: {fileID: 810954914}
@@ -6179,6 +6182,7 @@ MonoBehaviour:
   damageOverTime: 0
   timeBetweenDamage: 0
   destroyOnImpact: 0
+  pierceCount: 0
 --- !u!61 &209589901
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6279,6 +6283,7 @@ Transform:
   - {fileID: 1830785423}
   - {fileID: 18037095}
   - {fileID: 1503296353}
+  - {fileID: 2050872782}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &246099036
@@ -7144,6 +7149,7 @@ MonoBehaviour:
   damageOverTime: 0
   timeBetweenDamage: 0
   destroyOnImpact: 0
+  pierceCount: 0
 --- !u!58 &329897187
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -7712,6 +7718,7 @@ MonoBehaviour:
   damageOverTime: 0
   timeBetweenDamage: 0
   destroyOnImpact: 1
+  pierceCount: 0
 --- !u!61 &359169450
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12915,6 +12922,7 @@ MonoBehaviour:
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: -196789849, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
+  weaponData: {fileID: 0}
   rotateSpeed: 180
   holder: {fileID: 1095521199}
   fireballToSpawn: {fileID: 979516462}
@@ -19105,6 +19113,7 @@ MonoBehaviour:
   damageOverTime: 0
   timeBetweenDamage: 0
   destroyOnImpact: 0
+  pierceCount: 0
 --- !u!58 &647140883
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -19409,6 +19418,7 @@ MonoBehaviour:
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: 906671935, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
+  weaponData: {fileID: 0}
   damager: {fileID: 209589900}
 --- !u!4 &667931673
 Transform:
@@ -25696,6 +25706,7 @@ MonoBehaviour:
   damageOverTime: 1
   timeBetweenDamage: 0.25
   destroyOnImpact: 0
+  pierceCount: 0
 --- !u!58 &901474149
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -26554,6 +26565,7 @@ MonoBehaviour:
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: -196789849, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
+  weaponData: {fileID: 0}
   rotateSpeed: 180
   holder: {fileID: 1445387663}
   fireballToSpawn: {fileID: 709224357}
@@ -1189948,6 +1189960,7 @@ MonoBehaviour:
   damageOverTime: 0
   timeBetweenDamage: 0
   destroyOnImpact: 0
+  pierceCount: 0
 --- !u!58 &1103304838
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1191842,6 +1191855,7 @@ MonoBehaviour:
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: -1283994490, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
+  weaponData: {fileID: 0}
   damager: {fileID: 359169449}
   projectile: {fileID: 359169448}
   weaponRange: 5
@@ -1198760,6 +1198774,7 @@ MonoBehaviour:
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: -196789849, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
+  weaponData: {fileID: 0}
   rotateSpeed: 180
   holder: {fileID: 1998694827}
   fireballToSpawn: {fileID: 513464628}
@@ -1199116,6 +1199131,7 @@ MonoBehaviour:
   damageOverTime: 0
   timeBetweenDamage: 0
   destroyOnImpact: 0
+  pierceCount: 0
 --- !u!1 &1770533160
 GameObject:
   m_ObjectHideFlags: 0
@@ -1199366,6 +1199382,7 @@ MonoBehaviour:
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: -1061488230, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
+  weaponData: {fileID: 0}
   damager: {fileID: 117065960}
 --- !u!1 &1829644721
 GameObject:
@@ -1200463,6 +1200480,7 @@ MonoBehaviour:
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: 21300000, guid: 0c78c8dd7f0745146b5b5c4fad8288e4, type: 3}
+  weaponData: {fileID: 0}
   damager: {fileID: 901474148}
 --- !u!1001 &1969306830
 PrefabInstance:
@@ -1200831,11 +1200849,118 @@ MonoBehaviour:
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: -196789849, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
+  weaponData: {fileID: 0}
   rotateSpeed: 180
   holder: {fileID: 1571583990}
   fireballToSpawn: {fileID: 1194637008}
   timeBetweenSpawn: 4
   damager: {fileID: 1103304837}
+--- !u!1 &2050872781
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2050872782}
+  - component: {fileID: 2050872784}
+  - component: {fileID: 2050872783}
+  m_Layer: 0
+  m_Name: EnemyDie
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2050872782
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2050872781}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.07, y: 0.02, z: 0}
+  m_LocalScale: {x: 2.7330208, y: 2.7330208, z: 2.7330208}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 246099035}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &2050872783
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2050872781}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2b85a7869b7e7df408ec1776ddf74391, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!212 &2050872784
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2050872781}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_Sprite: {fileID: -1137119321, guid: 575e864c1ba58b8409a76de746315d90, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
 --- !u!1 &2061545347
 GameObject:
   m_ObjectHideFlags: 0

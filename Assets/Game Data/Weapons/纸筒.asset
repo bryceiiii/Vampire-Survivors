@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: "\u7EB8\u7B52"
   description: 
-  icon: {fileID: -196789849, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
-  weaponPrefab: {fileID: 0}
+  icon: {fileID: 21300000, guid: 5cadbcdee1de3fd4bacc24940dcc7884, type: 3}
+  weaponPrefab: {fileID: 6859265340840168226, guid: b518e13550564f84aa7995d6168e125d, type: 3}
   effects:
   - {fileID: 11400000, guid: 013f9511113d65247a8a48e673f2b0cc, type: 2}
   levelUpDescriptions: []

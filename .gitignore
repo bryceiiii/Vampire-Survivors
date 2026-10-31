@@ -74,3 +74,8 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Unity Pipeline（本机 Agent/CLI 连接编辑器的工具包，非游戏源码）
+/Packages/com.unity.pipeline/
+/Assets/Settings/
+/Assets/Settings.meta

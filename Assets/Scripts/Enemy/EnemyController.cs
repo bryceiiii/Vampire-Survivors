@@ -17,14 +17,35 @@ public class EnemyController : MonoBehaviour
     public int coinValue = 1; //The value of the 金币。
     public float coinDropRate = 0.5f; //The 速率 at which the 金币 drops。
 
+    [Header("Death State")]
+    public string dieTriggerName = "Die"; //Animator 中死亡状态的 Trigger 名称。
+    public float deathAnimationTime = 1f; //播放死亡动画的时长，结束后再掉落奖励并销毁。
+    private bool isDead; //防止死亡逻辑被重复触发。
+    private Animator deathAnimator; //敌人身上的 Animator（挂在 Sprite 子物体）。
+    private EnemyAnimation enemyAnimation; //原有的呼吸缩放动画，死亡时要停掉。
+
     void Start()
     {
         //目标 = FindObjectOfType<PlayerController>().transform; // Find the 玩家 and 设置 it as the 目标。
         target = PlayerHealthController.instance.transform; //Find the 玩家 and 设置 it as the 目标。
+
+        //死亡状态机：Animator 挂在 Sprite 子物体上，这里自动查找。
+        deathAnimator = GetComponentInChildren<Animator>();
+        enemyAnimation = GetComponentInChildren<EnemyAnimation>();
     }
 
     void Update()
     {
+        if (isDead) //死亡动画播放期间不再追踪玩家。
+        {
+            if (theRB != null)
+            {
+                theRB.velocity = Vector2.zero;
+            }
+
+            return;
+        }
+
         if (PlayerController.instance.gameObject.activeSelf == true) //如果玩家 is not 激活。
         {
             if (knockBackCounter > 0) //如果knock back 计数器 is greater than 0。
@@ -69,18 +90,16 @@ public class EnemyController : MonoBehaviour
 
     public void TakeDamage(float damageToTake) //Take 伤害。
     {
+        if (isDead) //已经进入死亡状态，忽略后续伤害。
+        {
+            return;
+        }
+
         health -= damageToTake; //减少生命值 by the 伤害。
 
         if (health <= 0) //如果生命值 is less than or equal to 0。
         {
-            Destroy(gameObject); //销毁the 敌人。
-            ExperienceLevelController.instance.SpawnExp(transform.position,
-                expToGive); //设置经验 when the 敌人 is 销毁。
-            if (Random.value <= coinDropRate) //如果随机值 is less than or equal to the 金币 drop 速率。
-            {
-                CoinController.instance.DropCoin(transform.position, coinValue); //Drop the 金币。
-            }
-
+            Die(); //播放死亡状态机。
             SFXManager.instance.PlaySFXPitched(0); //播放音效。
         }
         else
@@ -89,6 +108,56 @@ public class EnemyController : MonoBehaviour
         }
 
         DamageNumberController.instance.SpawnDamage(damageToTake, transform.position); //生成the 伤害数字。
+    }
+
+    /// <summary>进入死亡状态：停止移动/碰撞，播放 EnemyDie 动画，动画结束后掉经验与金币并销毁。</summary>
+    private void Die()
+    {
+        isDead = true;
+
+        if (deathAnimator == null) //同帧出生就被击杀时 Start 可能还没跑，这里补一次查找。
+        {
+            deathAnimator = GetComponentInChildren<Animator>();
+        }
+
+        if (theRB != null)
+        {
+            theRB.velocity = Vector2.zero;
+        }
+
+        //停止与玩家的碰撞，避免尸体继续造成伤害。
+        Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            colliders[i].enabled = false;
+        }
+
+        if (enemyAnimation != null) //停掉呼吸缩放，避免和死亡动画打架。
+        {
+            enemyAnimation.enabled = false;
+        }
+
+        if (deathAnimator != null && deathAnimator.runtimeAnimatorController != null)
+        {
+            deathAnimator.SetTrigger(dieTriggerName); //AnyState -> EnemyDie。
+            Invoke(nameof(DropRewardsAndDestroy), deathAnimationTime); //等动画播完再掉落。
+        }
+        else
+        {
+            DropRewardsAndDestroy(); //没有状态机时保持旧行为，立刻掉落。
+        }
+    }
+
+    private void DropRewardsAndDestroy()
+    {
+        ExperienceLevelController.instance.SpawnExp(transform.position,
+            expToGive); //设置经验 when the 敌人 is 销毁。
+        if (Random.value <= coinDropRate) //如果随机值 is less than or equal to the 金币 drop 速率。
+        {
+            CoinController.instance.DropCoin(transform.position, coinValue); //Drop the 金币。
+        }
+
+        Destroy(gameObject); //销毁the 敌人。
     }
 
     public void TakeDamage(float damageToTake, bool shouldKnockBack) //Take 伤害。

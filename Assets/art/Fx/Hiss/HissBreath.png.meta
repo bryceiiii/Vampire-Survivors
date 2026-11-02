@@ -1,0 +1,919 @@
+fileFormatVersion: 2
+guid: 38353a05efb3f434993076cc0417d78f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HissBreath_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 728
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b622ae5267034da0800000000000000
+      internalID: -5961913362632530254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_01
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 728
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a40dcd0d5bdc8d0b0800000000000000
+      internalID: -5703582747287826358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_02
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 728
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e9a2796bd8549f30800000000000000
+      internalID: 4581384420332841445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_03
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 728
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01557cb46e69d8660800000000000000
+      internalID: 7389728479442851088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_04
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 728
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9f708c935ce7ba80800000000000000
+      internalID: -8451026331885338724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 624
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc773703946c57200800000000000000
+      internalID: 177265777998788556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_06
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 624
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d1337316fa29d0f0800000000000000
+      internalID: -1091794198283996720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_07
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 624
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9075935161557c410800000000000000
+      internalID: 1497258954457700105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_08
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 624
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 650aeefc6f75bfc40800000000000000
+      internalID: 5547124083598991446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_09
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 624
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb261d74e09207630800000000000000
+      internalID: 3922680416750887612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 520
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 496ca3d75c18c6d90800000000000000
+      internalID: -7103159827060570476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_11
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 520
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc875693182ae9f0800000000000000
+      internalID: -438493949123392301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_12
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 520
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84645bdcacf0602c0800000000000000
+      internalID: -4465864616782248376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_13
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 520
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e4a88ac0a491f50800000000000000
+      internalID: 6852589726248619534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_14
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 520
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b803f3eb52dccb70800000000000000
+      internalID: 8920736254022322359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 416
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff54bb329591d6900800000000000000
+      internalID: 679226989445072383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_16
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 416
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b90520963d229ec70800000000000000
+      internalID: 9000763621671850139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_17
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 416
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 856e47c8fead9a7f0800000000000000
+      internalID: -600708352888740264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_18
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 416
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0424df2165e1cb4a0800000000000000
+      internalID: -6576348000833158592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_19
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 416
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85488aa3978342b60800000000000000
+      internalID: 7720357754546193496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 312
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a5a4f3baa7c9280800000000000000
+      internalID: -9035211876492223905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_21
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 312
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2313781eef86546c0800000000000000
+      internalID: -4159803236892069582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_22
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 312
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8447960f832918750800000000000000
+      internalID: 6305481726544671816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_23
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 312
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d092374efe60a1a80800000000000000
+      internalID: -8495470119681316595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_24
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 312
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef822a93e978ea3f0800000000000000
+      internalID: -887622962903897858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db633b2164964fbc0800000000000000
+      internalID: -3750256840010418499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_26
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 208
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b038c5d713ed0fa0800000000000000
+      internalID: -5832756250864504654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_27
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 208
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f41686d94e19bda60800000000000000
+      internalID: 7699908398999429455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_28
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 208
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d094ed22579ab890800000000000000
+      internalID: -7441469055063256878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_29
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 208
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 503f8241310d7e290800000000000000
+      internalID: -7861085844190727419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 104
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f1f4ce251609d3f0800000000000000
+      internalID: -875661964498112008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_31
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 104
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3606c69b0c4e55140800000000000000
+      internalID: 4707920501881462883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_32
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 104
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce43c8f960035c10800000000000000
+      internalID: 2040975511274081985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_33
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 104
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c074b07b365ae7020800000000000000
+      internalID: 2341490703970551564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_34
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 104
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a8b6f24daa8385f0800000000000000
+      internalID: -755607835710670679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HissBreath_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 184
+        height: 104
+      alignment: 9
+      pivot: {x: 0.06521739, y: 0.5192308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71dc670292ac9fd70800000000000000
+      internalID: 9077508801929071895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HissBreath_00: -5961913362632530254
+      HissBreath_01: -5703582747287826358
+      HissBreath_02: 4581384420332841445
+      HissBreath_03: 7389728479442851088
+      HissBreath_04: -8451026331885338724
+      HissBreath_05: 177265777998788556
+      HissBreath_06: -1091794198283996720
+      HissBreath_07: 1497258954457700105
+      HissBreath_08: 5547124083598991446
+      HissBreath_09: 3922680416750887612
+      HissBreath_10: -7103159827060570476
+      HissBreath_11: -438493949123392301
+      HissBreath_12: -4465864616782248376
+      HissBreath_13: 6852589726248619534
+      HissBreath_14: 8920736254022322359
+      HissBreath_15: 679226989445072383
+      HissBreath_16: 9000763621671850139
+      HissBreath_17: -600708352888740264
+      HissBreath_18: -6576348000833158592
+      HissBreath_19: 7720357754546193496
+      HissBreath_20: -9035211876492223905
+      HissBreath_21: -4159803236892069582
+      HissBreath_22: 6305481726544671816
+      HissBreath_23: -8495470119681316595
+      HissBreath_24: -887622962903897858
+      HissBreath_25: -3750256840010418499
+      HissBreath_26: -5832756250864504654
+      HissBreath_27: 7699908398999429455
+      HissBreath_28: -7441469055063256878
+      HissBreath_29: -7861085844190727419
+      HissBreath_30: -875661964498112008
+      HissBreath_31: 4707920501881462883
+      HissBreath_32: 2040975511274081985
+      HissBreath_33: 2341490703970551564
+      HissBreath_34: -755607835710670679
+      HissBreath_35: 9077508801929071895
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

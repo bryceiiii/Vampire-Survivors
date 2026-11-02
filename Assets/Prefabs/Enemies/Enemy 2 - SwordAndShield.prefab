@@ -224,7 +224,7 @@ MonoBehaviour:
   knockBackTime: 0.5
   expToGive: 2
   coinValue: 1
-  coinDropRate: 0.5
+  coinDropRate: 1
   dieTriggerName: Die
   deathAnimationTime: 1
 --- !u!114 &7835418827675219093

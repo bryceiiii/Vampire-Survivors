@@ -28,6 +28,7 @@ public class LevelUpSellectionButton : MonoBehaviour
             weaponIcon.sprite = theWeapon.icon; //设置武器图标 to the 武器图标。
             nameLevelText.text= theWeapon.name; //设置名称等级文本 to the 武器 name and locked。
         }
+        if (weaponIcon != null) weaponIcon.preserveAspect = true; // 卡面图标按原始长宽比缩放，避免非方形精灵被拉伸
         assignedWeapon = theWeapon; //设置已分配 武器 to the 武器。
     }
     public void SelectUpgrade() //Select the upgrade。

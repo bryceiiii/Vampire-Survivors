@@ -726,8 +726,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Upgrade Descritption
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
-  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 184d7cff11390f146809f98b7f285ab7, type: 2}
+  m_sharedMaterial: {fileID: -6445749222690736606, guid: 184d7cff11390f146809f98b7f285ab7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -994,8 +994,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ' Name - Level'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
-  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 184d7cff11390f146809f98b7f285ab7, type: 2}
+  m_sharedMaterial: {fileID: -6445749222690736606, guid: 184d7cff11390f146809f98b7f285ab7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6090,35 +6090,35 @@ MonoBehaviour:
     timeBetweenAttacks: 8
     amount: 1
     duration: 7
-    upgradeText: Damage +2
+    upgradeText: "\u4F24\u5BB3 +2"
   - speed: 1
     damage: 7
     range: 1.1
     timeBetweenAttacks: 7.75
     amount: 2
     duration: 7
-    upgradeText: Speed x1.1
+    upgradeText: "\u653B\u901F x1.1"
   - speed: 1.1
     damage: 7
     range: 1.2
     timeBetweenAttacks: 7.5
     amount: 3
     duration: 7
-    upgradeText: Damage + 3
+    upgradeText: "\u4F24\u5BB3 +3"
   - speed: 1.1
     damage: 10
     range: 1.3
     timeBetweenAttacks: 7.25
     amount: 4
     duration: 7
-    upgradeText: Speed x1.2
+    upgradeText: "\u653B\u901F x1.2"
   - speed: 1.2
     damage: 25
     range: 1.4
     timeBetweenAttacks: 7
     amount: 4
     duration: 6.9
-    upgradeText: Final
+    upgradeText: "\u6700\u7EC8\u5F62\u6001"
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: -196789849, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
@@ -12691,7 +12691,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &383626851
@@ -12890,35 +12890,35 @@ MonoBehaviour:
     timeBetweenAttacks: 8
     amount: 1
     duration: 7
-    upgradeText: Damage +2
+    upgradeText: "\u4F24\u5BB3 +2"
   - speed: 1
     damage: 7
     range: 1.1
     timeBetweenAttacks: 7.75
     amount: 2
     duration: 7
-    upgradeText: Speed x1.1
+    upgradeText: "\u653B\u901F x1.1"
   - speed: 1.1
     damage: 7
     range: 1.2
     timeBetweenAttacks: 7.5
     amount: 3
     duration: 7
-    upgradeText: Damage + 3
+    upgradeText: "\u4F24\u5BB3 +3"
   - speed: 1.1
     damage: 10
     range: 1.3
     timeBetweenAttacks: 7.25
     amount: 4
     duration: 7
-    upgradeText: Speed x1.2
+    upgradeText: "\u653B\u901F x1.2"
   - speed: 1.2
     damage: 25
     range: 1.4
     timeBetweenAttacks: 7
     amount: 4
     duration: 6.9
-    upgradeText: Final
+    upgradeText: "\u6700\u7EC8\u5F62\u6001"
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: -196789849, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
@@ -13018,7 +13018,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 0}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -19361,7 +19361,7 @@ GameObject:
   - component: {fileID: 667931673}
   - component: {fileID: 667931672}
   m_Layer: 0
-  m_Name: Giant Sword
+  m_Name: "\u5DE8\u5251"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19386,35 +19386,35 @@ MonoBehaviour:
     timeBetweenAttacks: 2
     amount: 1
     duration: 0.5
-    upgradeText: Damage + 5
+    upgradeText: "\u4F24\u5BB3 +5"
   - speed: 0
     damage: 15
     range: 1
     timeBetweenAttacks: 2
     amount: 2
     duration: 0.5
-    upgradeText: Bigger & Quicker
+    upgradeText: "\u66F4\u5927\u66F4\u5FEB"
   - speed: 0
     damage: 15
     range: 1.5
     timeBetweenAttacks: 1.5
     amount: 3
     duration: 0.5
-    upgradeText: Longer Sword Time
+    upgradeText: "\u6301\u7EED\u65F6\u95F4\u5EF6\u957F"
   - speed: 0
     damage: 15
     range: 1.5
     timeBetweenAttacks: 1.5
     amount: 4
     duration: 0.75
-    upgradeText: Really Quick
+    upgradeText: "\u653B\u901F\u5927\u5E45\u63D0\u5347"
   - speed: 0
     damage: 15
     range: 1.5
     timeBetweenAttacks: 1
     amount: 5
     duration: 0.75
-    upgradeText: Final
+    upgradeText: "\u6700\u7EC8\u5F62\u6001"
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: 906671935, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
@@ -26491,7 +26491,7 @@ GameObject:
   - component: {fileID: 972825311}
   - component: {fileID: 972825312}
   m_Layer: 0
-  m_Name: Orbitting Fireball
+  m_Name: "\u73AF\u7ED5\u706B\u7403"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -26533,35 +26533,35 @@ MonoBehaviour:
     timeBetweenAttacks: 8
     amount: 1
     duration: 7
-    upgradeText: Damage +2
+    upgradeText: "\u4F24\u5BB3 +2"
   - speed: 1
     damage: 7
     range: 1.1
     timeBetweenAttacks: 7.75
     amount: 2
     duration: 7
-    upgradeText: Speed x1.1
+    upgradeText: "\u653B\u901F x1.1"
   - speed: 1.1
     damage: 7
     range: 1.2
     timeBetweenAttacks: 7.5
     amount: 3
     duration: 7
-    upgradeText: Damage + 3
+    upgradeText: "\u4F24\u5BB3 +3"
   - speed: 1.1
     damage: 10
     range: 1.3
     timeBetweenAttacks: 7.25
     amount: 4
     duration: 7
-    upgradeText: Speed x1.2
+    upgradeText: "\u653B\u901F x1.2"
   - speed: 1.2
     damage: 25
     range: 1.4
     timeBetweenAttacks: 7
     amount: 4
     duration: 6.9
-    upgradeText: Final
+    upgradeText: "\u6700\u7EC8\u5F62\u6001"
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: -196789849, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
@@ -1189180,8 +1189180,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Upgrade Descritption
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
-  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 184d7cff11390f146809f98b7f285ab7, type: 2}
+  m_sharedMaterial: {fileID: -6445749222690736606, guid: 184d7cff11390f146809f98b7f285ab7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1189576,8 +1189576,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ' Name - Level'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
-  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 184d7cff11390f146809f98b7f285ab7, type: 2}
+  m_sharedMaterial: {fileID: -6445749222690736606, guid: 184d7cff11390f146809f98b7f285ab7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1191798,7 +1191798,7 @@ GameObject:
   - component: {fileID: 1321969515}
   - component: {fileID: 1321969514}
   m_Layer: 0
-  m_Name: Dagger Throw
+  m_Name: "\u98DE\u5200\u6295\u63B7"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1191823,35 +1191823,35 @@ MonoBehaviour:
     timeBetweenAttacks: 1.5
     amount: 1
     duration: 0.5
-    upgradeText: Damage + 2
+    upgradeText: "\u4F24\u5BB3 +2"
   - speed: 7
     damage: 7
     range: 1
     timeBetweenAttacks: 1.5
     amount: 2
     duration: 0.5
-    upgradeText: Shot Wait Time Reduced
+    upgradeText: "\u6295\u63B7\u95F4\u9694\u7F29\u77ED"
   - speed: 7
     damage: 7
     range: 1
     timeBetweenAttacks: 1.25
     amount: 3
     duration: 0.5
-    upgradeText: 'Damage + 3 '
+    upgradeText: "\u4F24\u5BB3 +3"
   - speed: 7
     damage: 10
     range: 1.5
     timeBetweenAttacks: 1
     amount: 4
     duration: 0.5
-    upgradeText: Bigger
+    upgradeText: "\u8303\u56F4\u589E\u5927"
   - speed: 7
     damage: 15
     range: 2.5
     timeBetweenAttacks: 0.75
     amount: 5
     duration: 0.5
-    upgradeText: Damage + 3
+    upgradeText: "\u4F24\u5BB3 +3"
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: -1283994490, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
@@ -1192173,8 +1192173,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ' Name - Level'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
-  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 184d7cff11390f146809f98b7f285ab7, type: 2}
+  m_sharedMaterial: {fileID: -6445749222690736606, guid: 184d7cff11390f146809f98b7f285ab7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1192312,8 +1192312,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Upgrade Descritption
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
-  m_sharedMaterial: {fileID: 6447884412146576358, guid: eb99fb4f82ca96a4a91124ddafebec4f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 184d7cff11390f146809f98b7f285ab7, type: 2}
+  m_sharedMaterial: {fileID: -6445749222690736606, guid: 184d7cff11390f146809f98b7f285ab7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1193206,7 +1193206,7 @@ GameObject:
   - component: {fileID: 1528350747}
   - component: {fileID: 1528350748}
   m_Layer: 0
-  m_Name: ClawAttack
+  m_Name: "\u722A\u51FB"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1193247,40 +1193247,41 @@ MonoBehaviour:
     timeBetweenAttacks: 0.8
     amount: 1
     duration: 0.7
-    upgradeText: "\u57FA\u7840\u722A\u51FB\uFF1A\u6B63\u524D\u65B9\u77ED\u8DDD\u6325\u51FB"
+    upgradeText: "\u671D\u79FB\u52A8\u65B9\u5411\u6325\u51FB"
   - speed: 0
     damage: 9.6
     range: 2.2
     timeBetweenAttacks: 0.8
     amount: 1
     duration: 0.7
-    upgradeText: "\u5229\u722A\uFF1A\u4F24\u5BB3 +20%"
+    upgradeText: "\u4F24\u5BB3 +20%"
   - speed: 0
     damage: 9.6
     range: 2.2
     timeBetweenAttacks: 0.55
     amount: 1
     duration: 0.7
-    upgradeText: "\u8FDE\u51FB\uFF1A\u653B\u901F +30%"
+    upgradeText: "\u653B\u901F +30%"
   - speed: 0
     damage: 11
     range: 2.53
     timeBetweenAttacks: 0.55
     amount: 1
     duration: 0.7
-    upgradeText: "\u957F\u722A\uFF1A\u8303\u56F4 +15%\uFF0C\u4F24\u5BB3 +15%"
+    upgradeText: "\u8303\u56F4\u4E0E\u4F24\u5BB3\u63D0\u5347"
   - speed: 0
     damage: 14.3
     range: 2.53
     timeBetweenAttacks: 0.4
     amount: 1
     duration: 0.7
-    upgradeText: "\u6495\u88C2\u722A\uFF1A\u4F24\u5BB3\u5927\u5E45\u63D0\u5347"
+    upgradeText: "\u4F24\u5BB3\u5927\u5E45\u63D0\u5347"
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: 21300000, guid: af71b160347c0a14d82b26d60db84c85, type: 3}
   weaponData: {fileID: 0}
   damager: {fileID: 1503296357}
+  attackDistance: 1.2
 --- !u!1 &1529560373
 GameObject:
   m_ObjectHideFlags: 0
@@ -1198896,35 +1198897,35 @@ MonoBehaviour:
     timeBetweenAttacks: 8
     amount: 1
     duration: 7
-    upgradeText: Damage +2
+    upgradeText: "\u4F24\u5BB3 +2"
   - speed: 1
     damage: 7
     range: 1.1
     timeBetweenAttacks: 7.75
     amount: 2
     duration: 7
-    upgradeText: Speed x1.1
+    upgradeText: "\u653B\u901F x1.1"
   - speed: 1.1
     damage: 7
     range: 1.2
     timeBetweenAttacks: 7.5
     amount: 3
     duration: 7
-    upgradeText: Damage + 3
+    upgradeText: "\u4F24\u5BB3 +3"
   - speed: 1.1
     damage: 10
     range: 1.3
     timeBetweenAttacks: 7.25
     amount: 4
     duration: 7
-    upgradeText: Speed x1.2
+    upgradeText: "\u653B\u901F x1.2"
   - speed: 1.2
     damage: 25
     range: 1.4
     timeBetweenAttacks: 7
     amount: 4
     duration: 6.9
-    upgradeText: Final
+    upgradeText: "\u6700\u7EC8\u5F62\u6001"
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: -196789849, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
@@ -1199456,7 +1199457,7 @@ GameObject:
   - component: {fileID: 1826303641}
   - component: {fileID: 1826303642}
   m_Layer: 0
-  m_Name: Throwing Axes
+  m_Name: "\u7EB8\u7B52"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1199497,45 +1199498,45 @@ MonoBehaviour:
     timeBetweenAttacks: 1.5
     amount: 1
     duration: 1
-    upgradeText: More Damage
+    upgradeText: "\u4F24\u5BB3\u63D0\u5347"
   - speed: 0
     damage: 10
     range: 1
     timeBetweenAttacks: 1.5
     amount: 2
     duration: 1
-    upgradeText: Quicker
+    upgradeText: "\u653B\u901F\u63D0\u5347"
   - speed: 0
     damage: 10
     range: 1
     timeBetweenAttacks: 1.25
     amount: 3
     duration: 1
-    upgradeText: Longer Life
+    upgradeText: "\u6301\u7EED\u65F6\u95F4\u5EF6\u957F"
   - speed: 0
     damage: 10
     range: 1
     timeBetweenAttacks: 1.25
     amount: 4
     duration: 2
-    upgradeText: Bigger
+    upgradeText: "\u8303\u56F4\u589E\u5927"
   - speed: 0
     damage: 10
     range: 2
     timeBetweenAttacks: 1.25
     amount: 5
     duration: 2
-    upgradeText: Crazy Time
+    upgradeText: "\u653B\u901F\u5927\u5E45\u63D0\u5347"
   - speed: 0
     damage: 15
     range: 2
     timeBetweenAttacks: 1
     amount: 15
     duration: 2
-    upgradeText: Final
+    upgradeText: "\u6700\u7EC8\u5F62\u6001"
   weaponLevel: 0
   statsUpdated: 0
-  icon: {fileID: -1061488230, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}
+  icon: {fileID: 21300000, guid: 5cadbcdee1de3fd4bacc24940dcc7884, type: 3}
   weaponData: {fileID: 0}
   damager: {fileID: 117065960}
 --- !u!1 &1829644721
@@ -1200568,7 +1200569,7 @@ GameObject:
   - component: {fileID: 1963093186}
   - component: {fileID: 1963093187}
   m_Layer: 0
-  m_Name: Bright Zone
+  m_Name: "\u5149\u660E\u9886\u57DF"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1200609,28 +1200610,28 @@ MonoBehaviour:
     timeBetweenAttacks: 8
     amount: 0
     duration: 7
-    upgradeText: Damage + 1
+    upgradeText: "\u4F24\u5BB3 +1"
   - speed: 0.5
     damage: 3
     range: 1
     timeBetweenAttacks: 8
     amount: 0
     duration: 7
-    upgradeText: Range x 1.1
+    upgradeText: "\u8303\u56F4 x1.1"
   - speed: 0.5
     damage: 3
     range: 1.1
     timeBetweenAttacks: 8
     amount: 0
     duration: 7
-    upgradeText: Time Between Damage Decrease
+    upgradeText: "\u4F24\u5BB3\u95F4\u9694\u7F29\u77ED"
   - speed: 0.4
     damage: 3
     range: 1.1
     timeBetweenAttacks: 8
     amount: 0
     duration: 7
-    upgradeText: Final
+    upgradeText: "\u6700\u7EC8\u5F62\u6001"
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: 21300000, guid: 0c78c8dd7f0745146b5b5c4fad8288e4, type: 3}
@@ -1200971,35 +1200972,35 @@ MonoBehaviour:
     timeBetweenAttacks: 8
     amount: 1
     duration: 7
-    upgradeText: Damage +2
+    upgradeText: "\u4F24\u5BB3 +2"
   - speed: 1
     damage: 7
     range: 1.1
     timeBetweenAttacks: 7.75
     amount: 2
     duration: 7
-    upgradeText: Speed x1.1
+    upgradeText: "\u653B\u901F x1.1"
   - speed: 1.1
     damage: 7
     range: 1.2
     timeBetweenAttacks: 7.5
     amount: 3
     duration: 7
-    upgradeText: Damage + 3
+    upgradeText: "\u4F24\u5BB3 +3"
   - speed: 1.1
     damage: 10
     range: 1.3
     timeBetweenAttacks: 7.25
     amount: 4
     duration: 7
-    upgradeText: Speed x1.2
+    upgradeText: "\u653B\u901F x1.2"
   - speed: 1.2
     damage: 25
     range: 1.4
     timeBetweenAttacks: 7
     amount: 4
     duration: 6.9
-    upgradeText: Final
+    upgradeText: "\u6700\u7EC8\u5F62\u6001"
   weaponLevel: 0
   statsUpdated: 0
   icon: {fileID: -196789849, guid: 99f10abcf979e904b883da0c6922d74f, type: 3}

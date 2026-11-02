@@ -8,6 +8,27 @@ using UnityEngine;
 /// </summary>
 public class ClawWeapon : CloseAttackWeapon
 {
+    [Header("Aiming")]
+    [Tooltip("爪击判定体相对玩家的前伸距离。")]
+    public float attackDistance = 1.2f;
+
+    /// <summary>爪击跟随摇杆/移动方向做 360° 瞄准，而不是只分左右。</summary>
+    protected override void AimDamager()
+    {
+        Vector2 aim = PlayerController.instance.lastMoveDirection;
+
+        if (aim.sqrMagnitude < 0.0001f) //还没移动过时默认朝右。
+        {
+            aim = Vector2.right;
+        }
+
+        aim.Normalize();
+        float angle = Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg;
+
+        damager.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
+        damager.transform.localPosition = new Vector3(aim.x, aim.y, 0f) * attackDistance;
+    }
+
     protected override void SetStats()
     {
         // 使用 DamagePipeline 计算最终伤害

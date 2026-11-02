@@ -79,3 +79,8 @@ crashlytics-build.properties
 /Packages/com.unity.pipeline/
 /Assets/Settings/
 /Assets/Settings.meta
+
+# MCP for Unity（本机 AI 连接编辑器的工具包，非游戏源码）
+/Packages/com.coplaydev.unity-mcp/
+/Assets/Editor/McpAutoConnect.cs
+/Assets/Editor/McpAutoConnect.cs.meta

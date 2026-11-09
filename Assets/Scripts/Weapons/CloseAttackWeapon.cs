@@ -33,10 +33,16 @@ public class CloseAttackWeapon : Weapon
                 float rot = (360f / stats[weaponLevel].amount) * i; //Calculate the rotation。
                 Instantiate(damager, damager.transform.position, Quaternion.Euler(0f,0f,damager.transform.rotation.eulerAngles.z+rot), transform).gameObject.SetActive(true); //Instantiate the damager at the 位置 and rotation。
             }
-            SFXManager.instance.PlaySFXPitched(9); //播放音效。
+            PlayAttackSfx(); //播放攻击音效（子类可覆盖）。
 
         }
     }
+    /// <summary>攻击音效钩子。默认保持旧行为（剑挥砍），供子类覆盖为专属音效。</summary>
+    protected virtual void PlayAttackSfx()
+    {
+        SFXManager.instance.PlaySFXPitched(9); //播放音效。
+    }
+
     /// <summary>调整伤害判定体的朝向。默认保持旧行为（只看水平方向），供子类覆盖。</summary>
     protected virtual void AimDamager()
     {

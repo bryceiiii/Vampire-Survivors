@@ -46,6 +46,19 @@ public class ClawWeapon : CloseAttackWeapon
         }
     }
 
+    /// <summary>爪击专用音效；播放器或素材缺失时回退到旧的近战挥砍音。</summary>
+    protected override void PlayAttackSfx()
+    {
+        if (CharacterSfxPlayer.instance != null && CharacterSfxPlayer.instance.maodieClaw != null)
+        {
+            CharacterSfxPlayer.instance.PlayClaw();
+        }
+        else
+        {
+            base.PlayAttackSfx();
+        }
+    }
+
     private IEnumerator InvincibleWindow()
     {
         // 每次攻击后 0.3 秒无敌（在攻击触发时由 SetStats 间接调用）

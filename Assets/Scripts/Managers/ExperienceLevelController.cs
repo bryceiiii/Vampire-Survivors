@@ -14,6 +14,7 @@ public class ExperienceLevelController : MonoBehaviour
     public int currentExperience; //The 当前经验 of the 玩家。
 
     public ExpPickup pickup; //The 经验 pickup。
+    public GameObject expDropEffect; //经验球掉落时播放的独立特效 prefab。
     public List<int> expLevels; //经验 levels。
     public int currentLevel = 1, levelCount = 100; //The 当前等级 of the 玩家。
     public List<Weapon> weaponsToUpgrade; //weapons to upgrade。
@@ -46,6 +47,11 @@ public class ExperienceLevelController : MonoBehaviour
 
     public void SpawnExp(Vector3 position, int expValue) //生成 经验 into the world。
     {
+        if (expDropEffect != null)
+        {
+            Instantiate(expDropEffect, position, Quaternion.identity); //先播放独立的经验掉落动画。
+        }
+
         Instantiate(pickup, position, Quaternion.identity).expValue = expValue; //Instantiate the 经验 at the 位置。
     }
     private void LevelUp() //等级 up the 玩家。

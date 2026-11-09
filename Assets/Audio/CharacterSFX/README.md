@@ -1,61 +1,82 @@
 # 角色 / 怪物音效包（CharacterSFX）
 
-> 原创程序化合成，无第三方采样，可随项目商用。48 kHz / 16-bit / 单声道。
+> 本轮已把 01–04 换成你提供的网络梗音频，只做**剪辑 / 降噪容错 / 转单声道 / 统一响度**，不再合成任何声音。
+> 05 奶龙、06 doge 暂时保留上一版合成占位，等你补素材后替换。
 
-## 角色与游戏素材对照
+## 素材来源与映射
 
-| # | 角色 | 项目内素材 / Prefab | 声音性格 |
-|---|------|--------------------|----------|
-| 1 | 耄耋 | `耄耋素材.png` / 玩家 | 暴躁橘猫：爪击干脆、哈气有颗粒和压迫感 |
-| 2 | 我的刀盾 | `我的刀盾2.png` / Enemy 1 - FrogSwordAndShield | 憨、肉、湿，拍击像海豹翻身 |
-| 3 | 大狗嚼 | `大狗嚼.png` / Enemy 6 - HugeDoge（BOSS） | 巨口、低频、咬合带牙与肉 |
-| 4 | 刀盾 | `刀盾 (2).png` / Enemy 2 - SwordAndShield | 金属刀鸣 + 木盾，精英感 |
-| 5 | 奶龙 | `奶龙.png` / Enemy 4 - MilkDragon | 卡通 boing、咯咯笑、泄气死亡 |
-| 6 | doge | `第2版doge.png` / Enemy 5 - MuscleDoge | 肌肉柴犬：重拳、低沉吠、oof 死亡 |
+| 你提供的文件 | 落到项目 | 处理 |
+|---|---|---|
+| `爪击音频.mp3` | `01_Maodie/SFX_Maodie_Claw.wav` | 去头尾静音，保留原爪击质感 |
+| `耄耋哈气音频.mp3` | `01_Maodie/SFX_Maodie_Hiss.wav` | 去头尾静音，保留换气颗粒 |
+| `我的刀盾音频.mp3` | `02_MySwordShield/SFX_MySwordShield_Attack.wav` | 整段语音；尾段单独切为死亡 |
+| `比比拉布（蛤蟆刀盾）音频.mp3` | `04_SwordShield/SFX_SwordShield_Attack.wav` | 整段语音；尾段单独切为死亡 |
+| `大狗叫音频.mp3` | `03_BigDogChew/SFX_BigDogChew_Attack.wav` + `_Death.wav` | 第一声吠作攻击，连续吠叫作死亡 |
 
-## 文件清单
+> ⚠️ 映射假设：按你列的清单顺序，把「比比拉布（蛤蟆刀盾）」归到 4 号 **刀盾**。
+> 如果它其实属于 2 号 **我的刀盾**，把 `04_SwordShield` 里两个文件移到 `02_MySwordShield` 即可，文件名不用改。
 
-| 文件 | 用途 | 时长 |
-|------|------|-----:|
-| `01_Maodie/SFX_Maodie_Claw_01.wav` | 耄耋 · 爪击 01 · 短促右扫 | 0.30s |
-| `01_Maodie/SFX_Maodie_Claw_02.wav` | 耄耋 · 爪击 02 · 重左扫 | 0.34s |
-| `01_Maodie/SFX_Maodie_Claw_03.wav` | 耄耋 · 爪击 03 · 双爪快挠 | 0.26s |
-| `01_Maodie/SFX_Maodie_Hiss_Short.wav` | 耄耋 · 哈气 · 短警告 | 0.95s |
-| `01_Maodie/SFX_Maodie_Hiss_Long.wav` | 耄耋 · 哈气 · 长持续 | 1.85s |
-| `01_Maodie/SFX_Maodie_Hiss_Rage.wav` | 耄耋 · 哈气 · 红温爆发 | 1.15s |
-| `02_MySwordShield/SFX_MySwordShield_Attack_Flop_01.wav` | 我的刀盾 · 攻击 01 · 拍击 | 0.42s |
-| `02_MySwordShield/SFX_MySwordShield_Attack_Flop_02.wav` | 我的刀盾 · 攻击 02 · 重压 | 0.52s |
-| `02_MySwordShield/SFX_MySwordShield_Death.wav` | 我的刀盾 · 死亡 · 漏气瘫倒 | 1.25s |
-| `03_BigDogChew/SFX_BigDogChew_Attack_Chomp_01.wav` | 大狗嚼 · 攻击 01 · 啃咬 | 0.70s |
-| `03_BigDogChew/SFX_BigDogChew_Attack_Chomp_02.wav` | 大狗嚼 · 攻击 02 · 重咬 | 0.88s |
-| `03_BigDogChew/SFX_BigDogChew_Attack_Roar.wav` | 大狗嚼 · 攻击 03 · 咆哮 | 1.30s |
-| `03_BigDogChew/SFX_BigDogChew_Death.wav` | 大狗嚼 · 死亡 · 巨物崩倒 | 2.30s |
-| `04_SwordShield/SFX_SwordShield_Attack_Slash_01.wav` | 刀盾 · 攻击 01 · 挥刀 | 0.45s |
-| `04_SwordShield/SFX_SwordShield_Attack_Slash_02.wav` | 刀盾 · 攻击 02 · 重斩 | 0.55s |
-| `04_SwordShield/SFX_SwordShield_Block.wav` | 刀盾 · 格挡 · 盾牌弹刀 | 0.65s |
-| `04_SwordShield/SFX_SwordShield_Death.wav` | 刀盾 · 死亡 · 惨叫 + 掉刀 | 1.50s |
-| `05_MilkDragon/SFX_MilkDragon_Attack_Boing_01.wav` | 奶龙 · 攻击 01 · 弹跳撞 | 0.42s |
-| `05_MilkDragon/SFX_MilkDragon_Attack_Boing_02.wav` | 奶龙 · 攻击 02 · 泡泡拳 | 0.48s |
-| `05_MilkDragon/SFX_MilkDragon_Laugh.wav` | 奶龙 · 招牌 · 咯咯笑 | 0.85s |
-| `05_MilkDragon/SFX_MilkDragon_Death.wav` | 奶龙 · 死亡 · 泄气 | 1.45s |
-| `06_Doge/SFX_Doge_Attack_Punch_01.wav` | doge · 攻击 01 · 重拳 | 0.40s |
-| `06_Doge/SFX_Doge_Attack_Punch_02.wav` | doge · 攻击 02 · 蓄力重拳 | 0.54s |
-| `06_Doge/SFX_Doge_Attack_Bark.wav` | doge · 攻击 03 · 双吠 | 0.60s |
-| `06_Doge/SFX_Doge_Death.wav` | doge · 死亡 · 低沉 oof | 1.60s |
+## 文件清单（当前生效）
 
-## 接入建议（Unity）
+| 文件 | 用途 | 时长 | 来源 |
+|---|---|---:|---|
+| `01_Maodie/SFX_Maodie_Claw.wav` | 耄耋 · 爪击 | 0.42s | 真实素材 |
+| `01_Maodie/SFX_Maodie_Hiss.wav` | 耄耋 · 哈气 | 1.07s | 真实素材 |
+| `02_MySwordShield/SFX_MySwordShield_Attack.wav` | 我的刀盾 · 攻击/语音 | 1.22s | 真实素材 |
+| `02_MySwordShield/SFX_MySwordShield_Death.wav` | 我的刀盾 · 死亡（尾段） | 0.46s | 真实素材剪辑 |
+| `03_BigDogChew/SFX_BigDogChew_Attack.wav` | 大狗嚼 · 攻击（单声吠） | 0.46s | 真实素材剪辑 |
+| `03_BigDogChew/SFX_BigDogChew_Death.wav` | 大狗嚼 · 死亡/连续吠 | 2.32s | 真实素材 |
+| `04_SwordShield/SFX_SwordShield_Attack.wav` | 刀盾 · 攻击/语音（比比拉布） | 0.84s | 真实素材 |
+| `04_SwordShield/SFX_SwordShield_Death.wav` | 刀盾 · 死亡（尾段） | 0.34s | 真实素材剪辑 |
+| `05_MilkDragon/*.wav` | 奶龙 · 4 条 | — | **合成占位，待替换** |
+| `06_Doge/*.wav` | doge · 4 条 | — | **合成占位，待替换** |
 
-1. 全部已设为 **Force To Mono / Decompress On Load / PCM / Preload**，适配 2D 与移动端短音效。
-2. 攻击音效随机取 1~3 个变体，并对 `AudioSource.pitch` 做 `Random.Range(0.94f, 1.06f)`，避免机械重复。
-3. 耄耋哈气：短警告用于起手，长持续用于蓄力，红温爆发用于低血/怒气满；三者共用一条 AudioSource 并做 `Stop()` 抢占。
-4. 死亡音效建议在 `EnemyController` 死亡分支播放，并把对象销毁延后到音效时长（或挂独立 AudioSource 到场景）。
-5. BOSS 咆哮/死亡可走独立 AudioSource，音量比杂兵高 2~4 dB，并加极轻的低通（约 12 kHz）贴合移动端小喇叭。
+## 还缺的两组
 
-## 重新生成 / 调参
+- **奶龙**：没有对应素材，当前是上一版合成的 boing / 笑声 / 泄气死亡。
+- **doge**：没有对应素材，当前是合成的重拳 / 双吠 / oof 死亡；`大狗叫` 已给大狗嚼，不建议重复用。
 
-运行 Unity 菜单 **Tools → Audio → Generate Character SFX**，会覆盖本目录并重建试听页。
-生成器：`Assets/Editor/CharacterSfxGenerator.cs`。每个角色的音色参数都在对应函数里，改参数即可重生成。
+把这两组音频丢进 `C:\Users\Administrator\桌面\素材\音频` 后告诉我，我按同样流程替换。
 
-## 版权
+## 处理参数
 
-全部由振荡器 / 噪声 / 滤波器实时合成，不含任何现成录音采样，无第三方授权负担。
+- 源文件：44.1 kHz 立体声 MP3 → 48 kHz / 16-bit / 单声道 WAV
+- 去头尾静音：10 ms 短窗 RMS 门限，保留约 10 ms 前垫、30 ms 尾垫
+- 响度：按 RMS 0.18–0.22 归一，峰值上限 0.95，避免哈气/狗吠过爆
+- 3 ms 淡入 / 20 ms 淡出，防爆音
+- Unity 导入：`Force To Mono / Decompress On Load / PCM / Preload`
+
+## 游戏内接入
+
+已接入 `Main` 场景，没有改 `SFXManager` 原来的 11 条索引音源，也没有动 Canvas/布局。
+
+| 入口 | 行为 |
+|---|---|
+| 耄耋爪击 | `CloseAttackWeapon` 新增 `PlayAttackSfx()` 钩子；`ClawWeapon` 覆盖后播放 `SFX_Maodie_Claw`，带 ±3% 随机音高 |
+| 耄耋哈气 | `CharacterSfxPlayer.PlayHiss()`；哈气技能尚未实现，编辑器/开发包内按 **H** 试听 |
+| 敌人攻击 | `EnemySfxProfile.OnCollisionEnter2D`：撞到 Player 且冷却结束播放 |
+| 敌人死亡 | `EnemySfxProfile.Update` 检测 `health <= 0` 时播放；`EnemyController` 发现该敌人有专属死亡音就跳过旧的索引 0 |
+| 播放器 | `/SFX Manager` 上新增 `CharacterSfxPlayer`，8 条 2D AudioSource 轮换，`volume` 默认 0.9 |
+
+Prefab 与音效类型：
+
+| Prefab | EnemySfxKind |
+|---|---|
+| Enemy 1 - FrogSwordAndShield | MySwordShield |
+| Enemy 2 - SwordAndShield | SwordShield |
+| Enemy 3 - Blue Slime | BlueSlime（无专属音，走旧通用死亡音兜底） |
+| Enemy 4 - MilkDragon | MilkDragon（占位） |
+| Enemy 5 - MuscleDoge | Doge（占位） |
+| Enemy 6 - HugeDoge | BigDogChew |
+
+新增敌人时：在 prefab 根节点加 `EnemySfxProfile`，`kind` 选对应类型即可；没有专属音频就留 `None`，会继续用旧通用死亡音。
+
+## 备份与溯源
+
+- 原始 5 条 MP3 保留在 `Assets/Audio/CharacterSFX/_Source/`，可随时重切。
+- 上一版合成 WAV 备份在 `Temp/CharacterSFX_Generated_Backup/`（不在 Assets 内，不会进包）。`02/03/04` 的旧死亡槽位与新文件同名，未保留旧合成版。
+- 这些 WAV 现在已被 `Main` 场景的 `CharacterSfxPlayer` 引用；改名/移动需要同步更新 Inspector 引用。
+
+## 试听
+
+项目根目录的 `CharacterSFX_Preview.html` 已更新，真实素材与占位分开标注，浏览器直接播。

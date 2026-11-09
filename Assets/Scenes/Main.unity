@@ -7397,6 +7397,7 @@ GameObject:
   m_Component:
   - component: {fileID: 345121163}
   - component: {fileID: 345121162}
+  - component: {fileID: 345121164}
   m_Layer: 0
   m_Name: SFX Manager
   m_TagString: Untagged
@@ -7444,6 +7445,31 @@ Transform:
   - {fileID: 1575485690}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &345121164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 345121161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18efd1d988c717844bf8dde6d9edfb9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maodieClaw: {fileID: 8300000, guid: 174e21ca74334734fa7a0d8e08571312, type: 3}
+  maodieHiss: {fileID: 8300000, guid: 709d009c5c77b2246bb2ba5ff9298a6e, type: 3}
+  mySwordShieldAttack: {fileID: 8300000, guid: 513c23fbee630b54cafab9fc88d564e1, type: 3}
+  mySwordShieldDeath: {fileID: 8300000, guid: f99674365078cde4db8b059214a78a52, type: 3}
+  swordShieldAttack: {fileID: 8300000, guid: 6026d767e03c57d438fb876a6a78f142, type: 3}
+  swordShieldDeath: {fileID: 8300000, guid: b82afe37f3a57c041934eb2e834f162f, type: 3}
+  bigDogChewAttack: {fileID: 8300000, guid: 3fc211f32dab7f049be71bb1f5e43e57, type: 3}
+  bigDogChewDeath: {fileID: 8300000, guid: 7aa8edf3c5891874ba279af089f8deb7, type: 3}
+  milkDragonAttack: {fileID: 8300000, guid: 1545061f9096dfd498dec7eb4fe00b81, type: 3}
+  milkDragonDeath: {fileID: 8300000, guid: 6401d5fa0bfa421409b13e27187484cb, type: 3}
+  dogeAttack: {fileID: 8300000, guid: 09704f64eedcc684d904d5afba30285e, type: 3}
+  dogeDeath: {fileID: 8300000, guid: 08183a86c474f194998a9eafb8454597, type: 3}
+  volume: 0.9
 --- !u!1 &346412196
 GameObject:
   m_ObjectHideFlags: 0
@@ -12691,7 +12717,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &383626851
@@ -13065,6 +13091,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentExperience: 0
   pickup: {fileID: 9061910774724424326, guid: 1255563b66bb2db4ba55fb3599963d41, type: 3}
+  expDropEffect: {fileID: 2769454361613594818, guid: 527da3537dfc4204eae8c430d605b226, type: 3}
   expLevels: 0000000005000000080000000b0000000f0000001300000018000000
   currentLevel: 1
   levelCount: 100

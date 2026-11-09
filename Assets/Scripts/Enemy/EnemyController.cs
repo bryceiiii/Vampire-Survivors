@@ -100,7 +100,11 @@ public class EnemyController : MonoBehaviour
         if (health <= 0) //如果生命值 is less than or equal to 0。
         {
             Die(); //播放死亡状态机。
-            SFXManager.instance.PlaySFXPitched(0); //播放音效。
+            EnemySfxProfile sfxProfile = GetComponent<EnemySfxProfile>();
+            if (sfxProfile == null || !sfxProfile.HasDeathSfx) //有专属死亡音时交给 EnemySfxProfile 播，避免双响。
+            {
+                SFXManager.instance.PlaySFXPitched(0); //播放音效。
+            }
         }
         else
         {
